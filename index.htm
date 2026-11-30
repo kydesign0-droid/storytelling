@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma frise des interfaces</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--MENU BURGER-->
+  <button class="menu-bouton" id="menuBouton" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+    <svg class="menu-icone" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true">
+      <rect class="barre barre-haut"   x="3" y="5"  width="18" height="3" />
+      <rect class="barre barre-milieu" x="3" y="11" width="18" height="3" />
+      <rect class="barre barre-bas"    x="3" y="17" width="12" height="3" />
+      <g class="croix">
+        <rect x="2"  y="2"  width="4" height="4" /><rect x="6"  y="6"  width="4" height="4" />
+        <rect x="10" y="10" width="4" height="4" /><rect x="14" y="14" width="4" height="4" />
+        <rect x="18" y="18" width="4" height="4" /><rect x="18" y="2"  width="4" height="4" />
+        <rect x="14" y="6"  width="4" height="4" /><rect x="6"  y="14" width="4" height="4" />
+        <rect x="2"  y="18" width="4" height="4" />
+      </g>
+    </svg>
+  </button>
+
+  <nav class="menu" id="menu" aria-hidden="true">
+    <div class="menu-fond"></div>
+    <div class="menu-panneau menu-panneau-1" aria-hidden="true"></div>
+    <div class="menu-panneau menu-panneau-2" aria-hidden="true"></div>
+    <div class="menu-panneau menu-panneau-3">
+      <ul class="menu-liste">
+        <li class="menu-item"><span class="menu-num">01</span><a href="#couverture">Accueil</a></li>
+        <li class="menu-item"><span class="menu-num">02</span><a href="#auteur">L’auteur</a></li>
+        <li class="menu-item"><span class="menu-num">03</span><a href="#introduction">Introduction</a></li>
+        <li class="menu-item"><span class="menu-num">04</span><a href="#entree-frise">La frise</a>
+          <div class="menu-decennies">
+            <a href="#dec-6070">60-70</a><a href="#dec-80">80</a><a href="#dec-90">90</a><a href="#dec-2000">2000</a><a href="#dec-2010">2010</a>
+          </div>
+        </li>
+        <li class="menu-item"><span class="menu-num">05</span><a href="#souvenirs">Tous les souvenirs</a></li>
+        <li class="menu-item"><span class="menu-num">06</span><a href="https://graphism.fr/40-ans-dhistoire-des-interfaces-graphiques/" target="_blank" rel="noopener">Article original ↗</a></li>
+      </ul>
+      <div class="menu-pied">
+        <div class="menu-pixels" aria-hidden="true"><i></i><i></i></div>
+        <p>Ma frise des interfaces </p>
+      </div>
+    </div>
+  </nav>
+
+
+  <main>
+
+    <!--COUVERTURE-->
+    <section class="section section-couverture" id="couverture">
+      <p class="bloc bloc-2 anim">Publié</p>
+      <p class="bloc bloc-3 anim">Le 8 juin 2016</p>
+      <h1 class="bloc bloc-4 pixel anim">Ma frise des interfaces</h1>
+      <div class="bloc bloc-5 image-plein">
+        <img src="images/couverture-tete.png" alt="Tête en fil de fer, bandeau d’interfaces pixelisées sur les yeux">
+      </div>
+      <p class="bloc bloc-6 indication">Faites défiler ↓</p>
+    </section>
+
+
+    <!--AUTEUR-->
+    <section class="section section-auteur" id="auteur">
+      <p class="bloc bloc-1 pixel anim">Je suis</p>
+      <h2 class="bloc bloc-2 pixel grand anim">Geoffrey</h2>
+      <h2 class="bloc bloc-3 pixel grand anim">Dorne</h2>
+      <p class="bloc bloc-4 anim">Designer indépendant,<br>auteur, chercheur et enseignant</p>
+      <div class="bloc bloc-5 image-plein">
+        <img src="images/auteur-silhouette.png" alt="Silhouette 3D de Geoffrey Dorne">
+      </div>
+      <a class="bloc bloc-6 bouton" href="https://geoffreydorne.com" target="_blank" rel="noopener">geoffreydorne.com ↗</a>
+    </section>
+
+
+    <!--INTRODUCTION-->
+    <section class="section section-introduction" id="introduction">
+      <p class="bloc bloc-1 anim">Les interfaces graphiques ne sont pas si vieilles et nous, designers, sommes beaucoup à les manipuler, les concevoir mais aussi imaginer les « GUI » (<em>Graphical User Interface</em>) de demain tout comme les nouvelles façons d’interagir avec.</p>
+      <div class="bloc bloc-2 pictogramme anim" aria-hidden="true"></div>
+      <p class="bloc bloc-3 anim">Pour l’ordinateur, tout ceci est un ensemble programmé utilisé pour que l’utilisateur puisse afficher, accéder et manipuler les informations.</p>
+      <p class="bloc bloc-4 anim">Certains d’entre vous ont sûrement de beaux souvenirs de DOS et de ses interactions en ligne de commande (j’y ai passé des années) et d’autres se seront directement habitués à l’utilisation de macOS ou d’un simple drag &amp; drop on supprime un logiciel.</p>
+      <p class="bloc bloc-5 accent pixel anim">Et vous, quelle interface vous a marqué·e ? Racontez-le dans la frise ↓</p>
+    </section>
+
+
+    <!--ENTRÉE DANS LA FRISE-->
+    <section class="section section-entree" id="entree-frise">
+      <div class="bloc bloc-4 image dossier">
+        <img src="images/dossier-3d.png" alt="Dossiers en verre empilés">
+      </div>
+    </section>
+
+
+    <!--LA FRISE (5 cartes)-->
+    <div class="frise">
+
+      <!--CARTE 60-70-->
+      <section class="carte" id="dec-6070" data-index="0">
+        <div class="carte-voile"></div>
+        <nav class="bloc bloc-1 onglets"></nav>
+        <p class="bloc bloc-2 periode">1963 → 1973</p>
+        <p class="bloc bloc-3 nombre">3 interfaces</p>
+        <div class="bloc bloc-4 ecran">
+          <button class="fleche fleche-gauche" aria-label="Interface précédente">‹</button>
+          <div class="piste">
+            <figure data-nom="1963 · Sketchpad"><img src="images/pixel/1963-sketchpad.png" alt="Sketchpad, 1963"></figure>
+            <figure data-nom="1971 · Teletext"><img src="images/pixel/1971-teletext.png" alt="Teletext, 1971"></figure>
+            <figure data-nom="1973 · Xerox Alto"><img src="images/pixel/1973-xerox-alto.png" alt="Xerox Alto, 1973"></figure>
+          </div>
+          <button class="fleche fleche-droite" aria-label="Interface suivante">›</button>
+          <button class="zoom" aria-label="Voir la photo originale">⤢</button>
+        </div>
+        <div class="bloc bloc-5 points"></div>
+        <p class="bloc bloc-6 nom pixel">1963,Sketchpad</p>
+        <p class="bloc bloc-7 compteur">01 / 03</p>
+        <!-- bloc 8 : souvenirs -->
+        <div class="bloc bloc-8 souvenirs">
+          <p class="souvenirs-titre pixel">Souvenirs (12) <a href="#">Tout lire →</a></p>
+          <p class="souvenirs-citation">« Dessiner au crayon optique sur un écran, en 1963 ! »</p>
+          <p class="souvenirs-auteur">Bernard K., ingénieur retraité</p>
+          <button class="bouton">+ Ajouter mon souvenir</button>
+        </div>
+      </section>
+
+      <!--CARTE 80-->
+      <section class="carte" id="dec-80" data-index="1">
+        <div class="carte-voile"></div>
+        <nav class="bloc bloc-1 onglets"></nav>
+        <p class="bloc bloc-2 periode">1981 → 1989</p>
+        <p class="bloc bloc-3 nombre">11 interfaces</p>
+        <div class="bloc bloc-4 ecran">
+          <button class="fleche fleche-gauche" aria-label="Interface précédente">‹</button>
+          <div class="piste">
+            <figure data-nom="1981 · Xerox Star"><img src="images/pixel/1981-xerox-star.png" alt="Xerox Star, 1981"></figure>
+            <figure data-nom="1982 · Grid Compass"><img src="images/pixel/1982-grid-compass.png" alt="Grid Compass, 1982"></figure>
+            <figure data-nom="1982 · Apple Lisa"><img src="images/pixel/1982-apple-lisa.png" alt="Apple Lisa, 1982"></figure>
+            <figure data-nom="1983 · Apple «Classic» Mac OS"><img src="images/pixel/1983-classic-mac-os.png" alt="Apple Classic Mac OS, 1983"></figure>
+            <figure data-nom="1984 · Apple Macintosh"><img src="images/pixel/1984-apple-macintosh.png" alt="Apple Macintosh, 1984"></figure>
+            <figure data-nom="1984 · NoteCards"><img src="images/pixel/1984-notecards.png" alt="NoteCards, 1984"></figure>
+            <figure data-nom="1985 · Microsoft Windows"><img src="images/pixel/1985-microsoft-windows.png" alt="Microsoft Windows, 1985"></figure>
+            <figure data-nom="1985 · Amiga Workbench"><img src="images/pixel/1985-amiga-workbench.png" alt="Amiga Workbench, 1985"></figure>
+            <figure data-nom="1987 · Canon Cat"><img src="images/pixel/1987-canon-cat.png" alt="Canon Cat, 1987"></figure>
+            <figure data-nom="1987 · HyperCard"><img src="images/pixel/1987-hypercard.png" alt="HyperCard, 1987"></figure>
+            <figure data-nom="1989 · NeXTstep"><img src="images/pixel/1989-nextstep.png" alt="NeXTstep, 1989"></figure>
+          </div>
+          <button class="fleche fleche-droite" aria-label="Interface suivante">›</button>
+          <button class="zoom" aria-label="Voir la photo originale">⤢</button>
+        </div>
+        <div class="bloc bloc-5 points"></div>
+        <p class="bloc bloc-6 nom pixel">1981,Xerox Star</p>
+        <p class="bloc bloc-7 compteur">01 / 11</p>
+        <div class="bloc bloc-8 souvenirs">
+          <p class="souvenirs-titre pixel">Souvenirs (8) <a href="#">Tout lire →</a></p>
+          <p class="souvenirs-citation">« On étudie encore son bureau en cours d’UX. »</p>
+          <p class="souvenirs-auteur">Léa M.,étudiante en design</p>
+          <button class="bouton">+ Ajouter mon souvenir</button>
+        </div>
+      </section>
+
+      <!--CARTE 90-->
+      <section class="carte" id="dec-90" data-index="2">
+        <div class="carte-voile"></div>
+        <nav class="bloc bloc-1 onglets"></nav>
+        <p class="bloc bloc-2 periode">1990 → 1996</p>
+        <p class="bloc bloc-3 nombre">13 interfaces</p>
+        <div class="bloc bloc-4 ecran">
+          <button class="fleche fleche-gauche" aria-label="Interface précédente">‹</button>
+          <div class="piste">
+            <figure data-nom="1990 · Photoshop 1.0"><img src="images/pixel/1990-photoshop.png" alt="Photoshop 1.0, 1990"></figure>
+            <figure data-nom="1990 · WorldWideWeb"><img src="images/pixel/1990-worldwideweb.png" alt="WorldWideWeb, 1990"></figure>
+            <figure data-nom="1991 · Mac OS (System 7)"><img src="images/pixel/1991-system-7.png" alt="Mac OS System 7, 1991"></figure>
+            <figure data-nom="1993 · Mosaic"><img src="images/pixel/1993-mosaic.png" alt="Mosaic, 1993"></figure>
+            <figure data-nom="1993 · Newton"><img src="images/pixel/1993-newton.png" alt="Newton, 1993"></figure>
+            <figure data-nom="1993 · Magic Link PDA"><img src="images/pixel/1993-magic-link.png" alt="Magic Link PDA, 1993"></figure>
+            <figure data-nom="1994 · Forget-me-not"><img src="images/pixel/1994-forget-me-not.png" alt="Forget-me-not, 1994"></figure>
+            <figure data-nom="1994 · La presse investit le web"><img src="images/pixel/1994-presse-web.png" alt="La presse investit le web, 1994"></figure>
+            <figure data-nom="1995 · Windows 95"><img src="images/pixel/1995-windows-95.png" alt="Windows 95, 1995"></figure>
+            <figure data-nom="1995 · Yahoo!"><img src="images/pixel/1995-yahoo.png" alt="Yahoo!, 1995"></figure>
+            <figure data-nom="1995 · Palm OS"><img src="images/pixel/1995-palm-os.png" alt="Palm OS, 1995"></figure>
+            <figure data-nom="1996 · Le Monde"><img src="images/pixel/1996-le-monde.png" alt="Le Monde, 1996"></figure>
+            <figure data-nom="1996 · Macromedia Flash 1.0 (FutureSplash)"><img src="images/pixel/1996-flash.png" alt="Macromedia Flash 1.0, 1996"></figure>
+          </div>
+          <button class="fleche fleche-droite" aria-label="Interface suivante">›</button>
+          <button class="zoom" aria-label="Voir la photo originale">⤢</button>
+        </div>
+        <div class="bloc bloc-5 points"></div>
+        <p class="bloc bloc-6 nom pixel">1990, Photoshop 1.0</p>
+        <p class="bloc bloc-7 compteur">01 / 13</p>
+        <div class="bloc bloc-8 souvenirs">
+          <p class="souvenirs-titre pixel">Souvenirs (0) <a href="#">Tout lire →</a></p>
+          <p class="souvenirs-citation">Soyez le premier à partager un souvenir.</p>
+          <p class="souvenirs-auteur"></p>
+          <button class="bouton">+ Ajouter mon souvenir</button>
+        </div>
+      </section>
+
+      <!--CARTE 2000-->
+      <section class="carte" id="dec-2000" data-index="3">
+        <div class="carte-voile"></div>
+        <nav class="bloc bloc-1 onglets"></nav>
+        <p class="bloc bloc-2 periode">2001 → 2008</p>
+        <p class="bloc bloc-3 nombre">10 interfaces</p>
+        <div class="bloc bloc-4 ecran">
+          <button class="fleche fleche-gauche" aria-label="Interface précédente">‹</button>
+          <div class="piste">
+            <figure data-nom="2001 · Mac OS X"><img src="images/pixel/2001-mac-os-x.png" alt="Mac OS X, 2001"></figure>
+            <figure data-nom="2001 · iTunes"><img src="images/pixel/2001-itunes.png" alt="iTunes, 2001"></figure>
+            <figure data-nom="2003 · Second Life"><img src="images/pixel/2003-second-life.png" alt="Second Life, 2003"></figure>
+            <figure data-nom="2005 · YouTube"><img src="images/pixel/2005-youtube.png" alt="YouTube, 2005"></figure>
+            <figure data-nom="2005 · Netvibes"><img src="images/pixel/2005-netvibes.png" alt="Netvibes, 2005"></figure>
+            <figure data-nom="2005 · OLPC, Pentagram"><img src="images/pixel/2005-olpc.png" alt="OLPC, Pentagram, 2005"></figure>
+            <figure data-nom="2007 · Amazon Kindle"><img src="images/pixel/2007-kindle.png" alt="Amazon Kindle, 2007"></figure>
+            <figure data-nom="2007 · Apple iPhone"><img src="images/pixel/2007-iphone.png" alt="Apple iPhone, 2007"></figure>
+            <figure data-nom="2008 · Android 1.0"><img src="images/pixel/2008-android.png" alt="Android 1.0, 2008"></figure>
+            <figure data-nom="2008 · Microsoft Surface"><img src="images/pixel/2008-surface.png" alt="Microsoft Surface, 2008"></figure>
+          </div>
+          <button class="fleche fleche-droite" aria-label="Interface suivante">›</button>
+          <button class="zoom" aria-label="Voir la photo originale">⤢</button>
+        </div>
+        <div class="bloc bloc-5 points"></div>
+        <p class="bloc bloc-6 nom pixel">2001,Mac OS X</p>
+        <p class="bloc bloc-7 compteur">01 / 10</p>
+        <div class="bloc bloc-8 souvenirs">
+          <p class="souvenirs-titre pixel">Souvenirs (0) <a href="#">Tout lire →</a></p>
+          <p class="souvenirs-citation">Soyez le premier à partager un souvenir.</p>
+          <p class="souvenirs-auteur"></p>
+          <button class="bouton">+ Ajouter mon souvenir</button>
+        </div>
+      </section>
+
+      <!--CARTE 2010-->
+      <section class="carte" id="dec-2010" data-index="4">
+        <div class="carte-voile"></div>
+        <nav class="bloc bloc-1 onglets"></nav>
+        <p class="bloc bloc-2 periode">2010 → 2014</p>
+        <p class="bloc bloc-3 nombre">7 interfaces</p>
+        <div class="bloc bloc-4 ecran">
+          <button class="fleche fleche-gauche" aria-label="Interface précédente">‹</button>
+          <div class="piste">
+            <figure data-nom="2010 · Apple iPad"><img src="images/pixel/2010-ipad.png" alt="Apple iPad, 2010"></figure>
+            <figure data-nom="2010 · Microsoft Kinect"><img src="images/pixel/2010-kinect.png" alt="Microsoft Kinect, 2010"></figure>
+            <figure data-nom="2010 · Google TV"><img src="images/pixel/2010-google-tv.png" alt="Google TV, 2010"></figure>
+            <figure data-nom="2011 · Windows Phone 7"><img src="images/pixel/2011-windows-phone-7.png" alt="Windows Phone 7, 2011"></figure>
+            <figure data-nom="2012 · Windows 8"><img src="images/pixel/2012-windows-8.png" alt="Windows 8, 2012"></figure>
+            <figure data-nom="2013 · Google Glass"><img src="images/pixel/2013-google-glass.png" alt="Google Glass, 2013"></figure>
+            <figure data-nom="2014 · Apple Watch"><img src="images/pixel/2014-apple-watch.png" alt="Apple Watch, 2014"></figure>
+          </div>
+          <button class="fleche fleche-droite" aria-label="Interface suivante">›</button>
+          <button class="zoom" aria-label="Voir la photo originale">⤢</button>
+        </div>
+        <div class="bloc bloc-5 points"></div>
+        <p class="bloc bloc-6 nom pixel">2010,Apple iPad</p>
+        <p class="bloc bloc-7 compteur">01 / 07</p>
+        <div class="bloc bloc-8 souvenirs">
+          <p class="souvenirs-titre pixel">Souvenirs (1) <a href="#">Tout lire →</a></p>
+          <p class="souvenirs-citation">« J’aime quand les interfaces sont minimales, et celles « vintages » restent mythiques. »</p>
+          <p class="souvenirs-auteur">Valerie, étudiante</p>
+          <button class="bouton">+ Ajouter mon souvenir</button>
+        </div>
+      </section>
+
+    </div>
+
+
+    <!--FIN DE L’ARTICLE-->
+    <section class="section section-fin" id="fin">
+      <h2 class="bloc bloc-1 pixel anim">Et après ?</h2>
+      <p class="bloc bloc-2 anim">En attendant les dates à venir, vous pouvez toujours réviser <a href="#">la signification des symboles des interfaces numériques</a>, ou rêver devant les interfaces du film <a href="#">Seul sur Mars.</a></p>
+      <div class="bloc bloc-3 articles anim">
+        <p class="petit">Ces articles peuvent vous intéresser</p>
+        <a href="#" class="article">Visionnez la conférence de Dale Herigstad, designer d’interface gestuelle <span>↗</span></a>
+        <a href="#" class="article">Designers, et si vous passiez à la navigation radiale ? <span>↗</span></a>
+        <a href="#" class="article">Le guide complet de la gestuelle pour les interfaces multitouch <span>↗</span></a>
+      </div>
+      <div class="bloc bloc-4 partage anim">
+        <p class="petit">Partager</p>
+        <button>Copier le lien</button><button>LinkedIn</button><button>E-mail</button>
+      </div>
+      <a class="bloc bloc-5 bouton" href="#dec-6070">↑ Revoir la frise</a>
+    </section>
+
+  </main>
+
+  <!--GSAP-->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
