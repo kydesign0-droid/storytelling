@@ -787,7 +787,7 @@ document.addEventListener("touchstart", () => {}, { passive: true });
   })
     .to(textes, { autoAlpha: 0, y: -30, duration: 0.25, ease: "none" }, 0)
     .fromTo(image,
-      { x: 0, y: 0, xPercent: -0.51, yPercent: 29.04, scale: 3.51, transformOrigin: "49.24% 5.70%" },
+      { x: 0, y: 0, xPercent: -0.51, yPercent: 19.4, scale: 2.7, transformOrigin: "49.24% 5.70%" },
       { x: 0, y: 0, xPercent: 0, yPercent: 0, scale: 1, duration: 0.85, ease: "power1.inOut" }, 0)
     .to(video, { autoAlpha: 0, duration: 0.3, ease: "none" }, 0.55)
     .to(couv, { autoAlpha: 0, duration: 0.15, ease: "none" }, 0.85);
@@ -917,11 +917,7 @@ document.addEventListener("touchstart", () => {}, { passive: true });
   const entreeAuteur = apparition(auteur, () => {
     auteur.querySelectorAll("h2").forEach((el) => scramble(el, el.textContent, 1.2));
   });
-  const entreeIntro = apparition(intro, () => {
-    intro.querySelectorAll("p").forEach((el) => scrambleBloc(el));
-  });
-  entreeAuteur.cacher();
-  entreeIntro.cacher();
+
 
   // l’auteur se dévoile vers 85 % de la transition couverture → auteur
   ScrollTrigger.create({
@@ -930,126 +926,130 @@ document.addEventListener("touchstart", () => {}, { passive: true });
     onEnter: entreeAuteur.jouer,
     onLeaveBack: entreeAuteur.cacher,
   });
-  // l’introduction se dévoile vers 80 % de la transition auteur → introduction
-  ScrollTrigger.create({
-    start: () => debutCouv() + couv.offsetHeight + auteur.offsetHeight * 0.8,
-    end: () => debutCouv() + couv.offsetHeight + auteur.offsetHeight * 3,
-    onEnter: entreeIntro.jouer,
-    onLeaveBack: entreeIntro.cacher,
-  });
 })();
 
 
 /* =========================================================
    INTRODUCTION → DOSSIERS : « glisser-déposer »
-   L’introduction parle du drag & drop : au scroll, un curseur pixel
-   attrape chaque bloc de texte et le dépose dans les dossiers qui montent.
-   Puis on plonge dans les dossiers (animation suivante).
+   1. les paragraphes apparaissent un par un (temps de lecture)
+   2. un curseur pixel arrive, les dossiers montent lentement du bas, en entier
+   3. le curseur dépose chaque bloc dans les dossiers
+   4. le fond et la phrase « Bref… » de l’écran suivant apparaissent → on passe
+      sans coupure à l’écran des dossiers, puis au plongeon
    ========================================================= */
 (function () {
   const intro = document.querySelector(".section-introduction");
   const entree = document.querySelector(".section-entree");
-  const dossier = entree && entree.querySelector(".dossier");
-  const imgDossier = dossier && dossier.querySelector("img");
-  if (!intro || !imgDossier || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const dossierEntree = entree && entree.querySelector(".dossier");
+  const texteEntree = entree && entree.querySelector(":scope > p");
+  if (!intro || !dossierEntree || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const blocs = [...intro.querySelectorAll(".anim")];
-  const texteEntree = entree.querySelector(":scope > p");
-  // le brouillage d’origine du texte des dossiers partait pendant qu’il était caché : on le rejoue à la fin
-  ScrollTrigger.getAll().forEach((st) => { if (st.trigger === texteEntree && !st.pin) st.kill(); });
-  let texteJoue = false;
-  const AVANCE = 450;   // les dossiers montent plus tôt, pour être visibles pendant les dépôts
   const figure = intro.querySelector(".intro-figure");
+  if (texteEntree) ScrollTrigger.getAll().forEach((st) => { if (st.trigger === texteEntree && !st.pin) st.kill(); });
 
-  // curseur pixel (flèche blanche, contour bleu nuit)
+  // copies de l’écran suivant, posées dans l’intro (même place que dans l’écran des dossiers)
+  const degrade = document.createElement("div"); degrade.className = "intro-degrade";
+  const dossier = dossierEntree.cloneNode(true); dossier.classList.add("dossier-clone"); dossier.setAttribute("aria-hidden", "true");
+  const bref = texteEntree.cloneNode(true); bref.classList.add("bref-clone"); bref.setAttribute("aria-hidden", "true");
+  intro.prepend(degrade);
+  intro.append(dossier, bref);
+  const imgDossier = dossier.querySelector("img");
+
   const curseur = document.createElement("div");
   curseur.className = "curseur-pixel";
   curseur.innerHTML = `<svg viewBox="0 0 13 18" aria-hidden="true">
-    <path fill="#002075" d="M0 0h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v2H8v1h1v2h1v2H8v1H6v-2H5v-2H4v1H3v1H2v1H0z"/>
-    <path fill="#F3F3F3" d="M1 2h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H7v1h1v2h1v2H7v-2H6v-2H5v1H4v1H3v1H2v1H1z"/>
+    <path fill="#002075" d="M0 0h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v2H8v1h1v2h1v2H8v1H6v-2H5v-2H4v1H3v1H2v1H0z"/>
+    <path fill="#F3F3F3" d="M1 2h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H7v1h1v2h1v2H7v-2H6v-2H5v1H4v1H3v1H2v1H1z"/>
   </svg>`;
   document.body.appendChild(curseur);
 
-  // mesures (sans transformations) : position des blocs dans l’intro, du point visé dans les dossiers
-  let base = [], cible = { x: 0, y: 0 }, H = 1;
-  function mesurer() {
-    // positions de mise en page (offset*), sans les décalages/transformations des animations
-    const gauche = intro.getBoundingClientRect().left;
+  const EXTRA = 1.6;                    // durée en plus (× hauteur d’écran) : on a le temps de lire
+  let H = 1, base = [], cible = { x: 0, y: 0 };
+  function preparer() {                 // l’écran des dossiers arrive pile à la fin de cette scène
     H = intro.offsetHeight;
+    intro.style.marginBottom = H * EXTRA + "px";
+  }
+  function mesurer() {
+    const gauche = intro.getBoundingClientRect().left;
     base = blocs.map((b) => ({ x: gauche + b.offsetLeft + b.offsetWidth / 2, y: b.offsetTop + b.offsetHeight / 2, w: b.offsetWidth }));
-    const ge = entree.getBoundingClientRect().left;
     cible = {
-      x: ge + dossier.offsetLeft + imgDossier.offsetLeft + imgDossier.offsetWidth * 0.5,
+      x: gauche + dossier.offsetLeft + imgDossier.offsetLeft + imgDossier.offsetWidth * 0.5,
       y: dossier.offsetTop + imgDossier.offsetTop + imgDossier.offsetHeight * 0.39,   // onglet du milieu
     };
   }
+  preparer();
 
   const lerp = (a, b, t) => a + (b - a) * t;
   const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  const sortie = (t) => 1 - Math.pow(1 - t, 3);
   const clamp = (v) => Math.max(0, Math.min(1, v));
   let deposes = 0;
 
   function rendre(p) {
-    const haut = (H - AVANCE) * (1 - p);            // haut (visuel) de l’écran dossiers, qui monte en dessous
-    entree.style.setProperty("--decal", -AVANCE * (1 - p) + "px");
-    if (texteEntree) {
-      gsap.set(texteEntree, { autoAlpha: clamp((p - 0.86) / 0.12) });
-      if (p > 0.86 && !texteJoue) { texteJoue = true; scrambleBloc(texteEntree); }
-      if (p < 0.5) texteJoue = false;
-    }
-    const tx = cible.x, ty = haut + cible.y;
-    const N = blocs.length, debut = 0.04, pas = 0.84 / N;
-    let cx = window.innerWidth + 30, cy = window.innerHeight * 0.4, visible = p > 0 && p < 0.97, appuye = false;
-    let nDeposes = 0;
+    const N = blocs.length;
+    // 1. apparition douce, paragraphe par paragraphe (0 → 0.3)
+    // 2. lecture (0.3 → 0.42)
+    // 3. curseur + dossiers qui montent (0.42 → 0.62)
+    const montee = sortie(clamp((p - 0.42) / 0.2));
+    const decalDossier = (1 - montee) * (H - cible.y + 120);   // part de sous le bas de l’écran
+    // discret pendant la lecture (20 %), puis de plus en plus visible au fil des dépôts
+    const opaciteDossier = p <= 0.42 ? 0 : p < 0.6 ? 0.2 * clamp((p - 0.42) / 0.06) : lerp(0.2, 1, clamp((p - 0.6) / 0.3));
+    gsap.set(dossier, { y: decalDossier, autoAlpha: opaciteDossier });
+    const tx = cible.x, ty = cible.y + decalDossier;
+    // 4. dépôts (0.6 → 0.9)
+    const debut = 0.6, pas = 0.3 / N;
+    let cx = window.innerWidth + 30, cy = H * 0.45, appuye = false, nDeposes = 0;
+    if (p > 0.42 && p < 0.6) { const u = ease(clamp((p - 0.42) / 0.18)); cx = lerp(window.innerWidth + 30, window.innerWidth * 0.72, u); cy = lerp(H * 0.6, H * 0.45, u); }
 
     blocs.forEach((b, k) => {
+      const lecture = clamp((p - (0.02 + k * 0.055)) / 0.08);
       const t = clamp((p - (debut + k * pas)) / pas);
       const o = base[k];
+      if (t <= 0) { gsap.set(b, { x: 0, y: (1 - lecture) * 24, scale: 1, rotation: 0, autoAlpha: lecture }); return; }
       if (t >= 1) { nDeposes++; gsap.set(b, { x: tx - o.x, y: ty - o.y, scale: 0.08, rotation: 0, autoAlpha: 0 }); return; }
-      if (t <= 0) {
-        gsap.set(b, { x: 0, y: 0, scale: 1, rotation: 0, autoAlpha: 1 });
-        return;
-      }
-      // point de départ du curseur : dépôt précédent (ou hors écran à droite)
-      const px = k === 0 ? window.innerWidth + 30 : tx, py = k === 0 ? window.innerHeight * 0.4 : ty;
-      const prise = { x: o.x + Math.min(o.w * 0.3, 60), y: o.y };       // le curseur attrape le bloc un peu à droite du centre
-      if (t < 0.28) {                                                     // 1. le curseur va chercher le bloc
-        const u = ease(t / 0.28);
+      const px = k === 0 ? window.innerWidth * 0.72 : tx, py = k === 0 ? H * 0.45 : ty;
+      const prise = { x: o.x + Math.min(o.w * 0.3, 60), y: o.y };
+      if (t < 0.3) {                                   // le curseur va chercher le bloc
+        const u = ease(t / 0.3);
         cx = lerp(px, prise.x, u); cy = lerp(py, prise.y, u);
         gsap.set(b, { x: 0, y: 0, scale: 1, rotation: 0, autoAlpha: 1 });
-      } else {                                                            // 2. il le traîne jusqu’au dossier
-        const u = ease(clamp((t - 0.28) / 0.62));
-        const bx = lerp(0, tx - o.x, u), by = lerp(0, ty - o.y, u) - Math.sin(u * Math.PI) * 40;   // petite courbe
+      } else {                                         // il le traîne jusqu’au dossier
+        const u = ease(clamp((t - 0.3) / 0.6));
+        const bx = lerp(0, tx - o.x, u), by = lerp(0, ty - o.y, u) - Math.sin(u * Math.PI) * 40;
         const s = lerp(1.04, 0.08, u);
         gsap.set(b, { x: bx, y: by, scale: s, rotation: Math.sin(u * Math.PI) * -4, autoAlpha: t > 0.9 ? 1 - (t - 0.9) / 0.1 : 1, transformOrigin: "50% 50%" });
         cx = o.x + bx + (prise.x - o.x) * s; cy = o.y + by; appuye = true;
       }
     });
-
-    // les dossiers « avalent » chaque bloc déposé
-    if (nDeposes > deposes) {        // animation CSS (propriété scale) : ne touche pas au décalage du dossier
-      dossier.classList.remove("avale"); void dossier.offsetWidth; dossier.classList.add("avale");
-    }
+    if (nDeposes > deposes) { dossier.classList.remove("avale"); void dossier.offsetWidth; dossier.classList.add("avale"); }
     deposes = nDeposes;
+    if (p > 0.9) { cx = tx + 30; cy = ty + 10; }
 
-    if (figure) gsap.set(figure, { opacity: 0.15 * (1 - clamp(p / 0.3)) });
-    gsap.set(curseur, { x: cx - 4, y: cy - 2, scale: appuye ? 0.88 : 1, visibility: visible ? "visible" : "hidden" });
+    // 5. l’écran des dossiers se met en place (0.9 → 1)
+    if (figure) gsap.set(figure, { opacity: 0.15 * (1 - clamp((p - 0.42) / 0.2)) });
+    gsap.set(degrade, { opacity: clamp((p - 0.88) / 0.1) });
+    gsap.set(bref, { autoAlpha: clamp((p - 0.9) / 0.08), y: (1 - clamp((p - 0.9) / 0.08)) * 16 });
+    const visible = p > 0.42 && p < 0.97;
+    gsap.set(curseur, { x: cx - 4, y: cy - 2, scale: appuye ? 0.88 : 1, autoAlpha: visible ? clamp((p - 0.42) / 0.03) * (1 - clamp((p - 0.93) / 0.04)) : 0 });
   }
 
   ScrollTrigger.create({
     trigger: intro,
     start: "top top",
-    end: () => "+=" + intro.offsetHeight,     // = le temps que les dossiers arrivent en haut
+    end: () => "+=" + intro.offsetHeight * (1 + EXTRA),
     pin: true,
-    pinSpacing: false,
+    pinSpacing: false,                  // la marge basse ajoutée fait arriver les dossiers juste à la fin
     refreshPriority: 1,
     invalidateOnRefresh: true,
-    onRefreshInit: () => entree.style.setProperty("--decal", "0px"),
-    onRefresh: () => { mesurer(); },
+    onRefreshInit: preparer,
+    onRefresh: mesurer,
     onToggle: (st) => intro.classList.toggle("au-dessus", st.isActive),
     onUpdate: (st) => rendre(st.progress),
-    onLeave: () => { rendre(1); entree.style.setProperty("--decal", "0px"); curseur.style.visibility = "hidden"; },
+    onLeave: () => { rendre(1); gsap.set(intro, { autoAlpha: 0 }); curseur.style.visibility = "hidden"; },
+    onEnterBack: () => gsap.set(intro, { autoAlpha: 1 }),
     onLeaveBack: () => { rendre(0); curseur.style.visibility = "hidden"; },
   });
   mesurer();
+  rendre(0);
 })();
