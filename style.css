@@ -777,12 +777,11 @@ em { font-style: normal; }
   margin-left: calc((100% - var(--w)) / 2);
   margin-right: calc((100% - var(--w)) / 2);
 }
-#dec-6070 .ecran { margin-top: 0; margin-bottom: calc(var(--w) * -14 / 393); }
-#dec-80   .ecran { margin-top: calc(var(--w) * -75 / 393); margin-bottom: calc(var(--w) * -1 / 393); }
-#dec-90   .ecran { margin-top: calc(var(--w) * -28 / 393); margin-bottom: calc(var(--w) * -28 / 393); }
-#dec-2000 .ecran { margin-top: calc(var(--w) * -60 / 393); margin-bottom: calc(var(--w) * -77 / 393); }
-#dec-2010 .ecran { margin-top: calc(var(--w) * -44 / 393); margin-bottom: calc(var(--w) * -27 / 393); }
-
+#dec-6070 .ecran { margin-top: calc(0px - var(--tire-haut, 0px)); margin-bottom: calc(var(--w) * -14 / 393 - var(--tire-bas, 0px)); }
+#dec-80   .ecran { margin-top: calc(var(--w) * -75 / 393 - var(--tire-haut, 0px)); margin-bottom: calc(var(--w) * -1 / 393 - var(--tire-bas, 0px)); }
+#dec-90   .ecran { margin-top: calc(var(--w) * -28 / 393 - var(--tire-haut, 0px)); margin-bottom: calc(var(--w) * -28 / 393 - var(--tire-bas, 0px)); }
+#dec-2000 .ecran { margin-top: calc(var(--w) * -60 / 393 - var(--tire-haut, 0px)); margin-bottom: calc(var(--w) * -77 / 393 - var(--tire-bas, 0px)); }
+#dec-2010 .ecran { margin-top: calc(var(--w) * -44 / 393 - var(--tire-haut, 0px)); margin-bottom: calc(var(--w) * -27 / 393 - var(--tire-bas, 0px)); }
 
 /* onglets : pas de chevauchement avec le bouton menu (73px) */
 .onglets { --pas: min(56px, calc((100% - 111px) / 5)); }

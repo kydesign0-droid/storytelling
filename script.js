@@ -740,17 +740,32 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
     // 1) on resserre
     regles.textContent = cartesTrop.map((c) => `#${c.id}{--compacte:1}`).join("") +
       cartesTrop.map((c) => `#${c.id}.carte{row-gap:6px;padding-bottom:10px}#${c.id} .souvenirs{padding:14px 18px 12px;row-gap:2px}#${c.id} .souvenirs .bouton{margin-top:4px;padding-top:10px;padding-bottom:10px}`).join("");
-    // 2) la machine rétrécit juste assez
+    // 2) la machine garde toute la largeur (bord à bord, comme la maquette) :
+    //    elle passe un peu plus sous la période (en haut) et sous la pagination (en bas),
+    //    sans jamais cacher l’écran de l’interface
     const largeurs = [];
     cartesTrop.forEach((c) => {
-      const h = hauteurContenu(c);
-      if (h <= H) return;
-      const ecran = c.querySelector(".ecran");
-      const cs = getComputedStyle(ecran);
-      const W0 = ecran.offsetWidth;
-      const part = ecran.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
-      const W = Math.max(W0 * 0.55, W0 * (part - (h - H)) / part);
-      largeurs.push(`#${c.id}{--w-ecran:${Math.floor(W)}px}`);
+      let reste = hauteurContenu(c) - H;
+      if (reste <= 0) return;
+      const piste = c.querySelector(".piste").getBoundingClientRect();
+      const periode = c.querySelector(".periode").getBoundingClientRect();
+      const points = c.querySelector(".points").getBoundingClientRect();
+      const libreHaut = Math.max(0, piste.top - periode.bottom - 6);
+      const libreBas = Math.max(0, points.top - piste.bottom - 6);
+      const haut = Math.min(libreHaut, Math.ceil(reste / 2));
+      const bas = Math.min(libreBas, reste - haut);
+      const haut2 = Math.min(libreHaut, reste - bas);
+      reste -= haut2 + bas;
+      let regle = `#${c.id}{--tire-haut:${Math.round(haut2)}px;--tire-bas:${Math.round(bas)}px`;
+      // en dernier recours seulement, la machine rétrécit
+      if (reste > 0) {
+        const ecran = c.querySelector(".ecran");
+        const cs = getComputedStyle(ecran);
+        const W0 = ecran.offsetWidth;
+        const part = ecran.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+        regle += `;--w-ecran:${Math.floor(Math.max(W0 * 0.7, W0 * (part - reste) / part))}px`;
+      }
+      largeurs.push(regle + "}");
     });
     regles.textContent += largeurs.join("");
     if (window.ScrollTrigger) ScrollTrigger.refresh();
