@@ -810,3 +810,63 @@ em { font-style: normal; }
   margin: 0;
   grid-area: auto;   /* sinon la position se calcule depuis la cellule de grille */
 }
+
+
+/* =========================================================
+   ÉTATS DES BOUTONS — UI kit Figma « 5_Boutons »
+   Défaut / Appuyé (tous les boutons restent actifs)
+   ========================================================= */
+:root { --orange-appuye: #FF5121; --nuit-85: rgba(0, 32, 117, .85); }
+.bouton, .fs-envoyer, .pz-fermer, .fs-fermer, .menu-bouton,
+.fleche, .pz-fleche, .zoom { transition: background-color .12s, transform .12s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+/* Principal, Envoyer, Fermer : orange → orange vif */
+.bouton:active, .fs-envoyer:active, .pz-fermer:active, .fs-fermer:active { background: var(--orange-appuye); }
+.menu-bouton:active { background: var(--orange-appuye); }
+/* Flèches : bleu nuit 85 % → bleu vif */
+.fleche, .pz-fleche { background: var(--nuit-85); }
+.fleche:active, .pz-fleche:active { background: var(--bleu-vif); }
+/* plus de bouton désactivé */
+.bouton:disabled, .fs-envoyer:disabled { opacity: 1; cursor: pointer; }
+
+/* Agrandir : bouton SVG pixel de la maquette — bleu vif → bleu nuit 85 % quand appuyé */
+.zoom, .zoom:active { background: none; border-radius: 0; padding: 0; width: 40px; height: 40px; }
+.zoom svg { display: block; width: 40px; height: 40px; shape-rendering: crispEdges; }
+.zoom .zoom-fond { fill: var(--bleu-vif); transition: fill .12s; }
+.zoom:active .zoom-fond { fill: var(--nuit-85); }
+
+/* =========================================================
+   COUVERTURE → AUTEUR : la tête recule jusqu’au corps entier
+   ========================================================= */
+.section-couverture { background: var(--bleu-nuit); z-index: 11; }
+/* la couverture utilise la silhouette en pied, zoomée sur le visage
+   (même cadre que l’écran auteur : 393 × 737, en bas de l’écran) */
+.section-couverture .bloc-5 {
+  aspect-ratio: 393 / 737;
+  transform-origin: 49.24% 5.70%;                       /* haut de la tête */
+  transform: translate(-0.51%, 29.04%) scale(3.51);     /* = cadrage « tête » de la maquette */
+  will-change: transform;
+}
+/* bandeau vidéo sur les yeux, recalé sur la silhouette */
+.section-couverture .couverture-video { left: 39.63%; top: 9.99%; width: 19.94%; height: 5.18%; }
+
+/* =========================================================
+   AUTEUR → INTRODUCTION : la silhouette tourne sur elle-même (8 vues),
+   puis reste derrière le texte de l’introduction, atténuée (opacité 15 %, maquette)
+   ========================================================= */
+.section-auteur { background: var(--bleu-nuit); z-index: 10; }
+.section-auteur::after { transition: opacity .3s; }
+.section-auteur.sans-deco::after { opacity: 0; }
+.rotation { position: absolute; inset: 0; }
+.rotation img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
+.section-introduction { position: relative; }
+.section-introduction > * { position: relative; z-index: 1; }
+.section-introduction > .intro-figure {
+  position: absolute; z-index: 0; left: 0; width: 100%;
+  aspect-ratio: 393 / 737; opacity: .15; pointer-events: none;
+}
+.intro-figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* décalage pendant les transitions : seul le contenu bouge (la section garde sa place
+   pour que les calculs de défilement restent justes) */
+.section-auteur > *, .section-auteur::after,
+.section-introduction > * { translate: 0 var(--decal, 0px); }

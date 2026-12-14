@@ -433,7 +433,7 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
             <label class="fs-photo-ajout"><b>+</b>photo<input type="file" accept="image/jpeg,image/png" hidden multiple></label>
             <span class="fs-photo-info">jpg, png · 3 max</span>
           </div>
-          <button type="submit" class="fs-envoyer" disabled>Envoyer</button>
+          <button type="submit" class="fs-envoyer">Envoyer</button>
         </form>
       </div>
     </div>
@@ -642,7 +642,6 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
   const majChamp = () => {
     const n = zone.value.length;
     compteur.textContent = `${n} / 500`;
-    envoyer.disabled = zone.value.trim().length === 0;
   };
   zone.addEventListener("focus", () => champ.classList.add("actif"));
   zone.addEventListener("blur", () => champ.classList.remove("actif"));
@@ -668,7 +667,13 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
   // envoi : le souvenir s’ajoute à la liste (pendant la visite)
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (envoyer.disabled) return;
+    // bouton toujours actif : si le texte est vide, on le signale au lieu d’envoyer
+    if (zone.value.trim().length === 0) {
+      champ.classList.add("actif"); zone.focus();
+      gsap.fromTo(champ, { x: -6 }, { x: 0, duration: D(0.4), ease: "elastic.out(1, 0.3)" });
+      afficherToast("Écrivez d’abord votre souvenir.");
+      return;
+    }
     const role = fsSaisie.querySelector('.fs-role[aria-pressed="true"]').textContent;
     ajoutes.unshift({ qui: "Vous", role, date: "à l’instant", avatar: "orange", texte: `« ${zone.value.trim()} »`, photo: fichiers[0]?.url });
     zone.value = ""; fichiers = []; dessinerPhotos(); majChamp();
@@ -738,7 +743,131 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
     },
   })
     .to(textes, { opacity: 0, y: -40, duration: 0.3, ease: "none" }, 0)
-    .to(img, { scale: 9, transformOrigin: "50% 60%", duration: 0.9, ease: "power2.in" }, 0)
+    .to(img, { scale: 9, transformOrigin: "50% 39%", duration: 0.9, ease: "power2.in" }, 0)
     // l’écran des dossiers s’efface quand la carte 60-70 est presque en place
-    .to(section, { opacity: 0, duration: 0.18, ease: "power1.in" }, 0.82);
+    .to(section, { autoAlpha: 0, duration: 0.18, ease: "power1.in" }, 0.82);
+})();
+
+
+/* état « appuyé » aussi au doigt sur iPhone (Safari n’applique :active qu’avec un écouteur tactile) */
+document.addEventListener("touchstart", () => {}, { passive: true });
+
+
+/* =========================================================
+   COUVERTURE → AUTEUR : « la caméra recule »
+   La couverture montre la silhouette en pied zoomée sur le visage ;
+   au scroll elle dézoome jusqu’au corps entier, exactement à la place
+   de la silhouette de l’écran auteur, puis la couverture s’efface.
+   ========================================================= */
+(function () {
+  const couv = document.querySelector(".section-couverture");
+  const auteur = document.querySelector(".section-auteur");
+  const image = couv && couv.querySelector(".bloc-5");
+  if (!image || !auteur || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const textes = couv.querySelectorAll(".bloc-2, .bloc-3, .bloc-4, .bloc-6");
+  const video = couv.querySelector(".couverture-video");
+
+  gsap.timeline({
+    scrollTrigger: {
+      trigger: couv,
+      start: "top top",
+      end: () => "+=" + couv.offsetHeight,
+      pin: true,
+      pinSpacing: false,
+      scrub: 0.6,
+      refreshPriority: 2,
+      invalidateOnRefresh: true,
+      onRefreshInit: () => auteur.style.setProperty("--decal", "0px"),   // mesures sans décalage
+      // l’écran auteur reste immobile en haut, derrière la couverture
+      onUpdate: (st) => auteur.style.setProperty("--decal", -(1 - st.progress) * couv.offsetHeight + "px"),
+      onLeave: () => auteur.style.setProperty("--decal", "0px"),
+      onLeaveBack: () => auteur.style.setProperty("--decal", "0px"),
+    },
+  })
+    .to(textes, { autoAlpha: 0, y: -30, duration: 0.25, ease: "none" }, 0)
+    .fromTo(image,
+      { x: 0, y: 0, xPercent: -0.51, yPercent: 29.04, scale: 3.51, transformOrigin: "49.24% 5.70%" },
+      { x: 0, y: 0, xPercent: 0, yPercent: 0, scale: 1, duration: 0.85, ease: "power1.inOut" }, 0)
+    .to(video, { autoAlpha: 0, duration: 0.3, ease: "none" }, 0.55)
+    .to(couv, { autoAlpha: 0, duration: 0.15, ease: "none" }, 0.85);
+})();
+
+
+/* =========================================================
+   AUTEUR → INTRODUCTION : rotation image par image au scroll.
+   L’écran auteur reste fixe, ses textes s’effacent, Geoffrey fait un tour
+   complet (8 vues), s’atténue à 15 %, puis l’introduction apparaît
+   avec la même silhouette atténuée derrière son texte (comme la maquette).
+   ========================================================= */
+(function () {
+  const auteur = document.querySelector(".section-auteur");
+  const intro = document.querySelector(".section-introduction");
+  const cadre = auteur && auteur.querySelector(".bloc-5");
+  if (!cadre || !intro) return;
+
+  const VUES = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `images/rotation-${n}.webp`);
+
+  // silhouette atténuée derrière le texte de l’introduction (dernière vue = face)
+  const figureIntro = document.createElement("div");
+  figureIntro.className = "intro-figure";
+  figureIntro.setAttribute("aria-hidden", "true");
+  figureIntro.innerHTML = `<img src="${VUES[7]}" alt="">`;
+  intro.prepend(figureIntro);
+  function placerFigure() {           // même place que la silhouette de l’écran auteur
+    figureIntro.style.top = cadre.offsetTop + "px";
+  }
+  placerFigure();
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  // les 8 vues, empilées dans le cadre de la silhouette
+  const rotation = document.createElement("div");
+  rotation.className = "rotation";
+  rotation.innerHTML = VUES.map((src) => `<img src="${src}" alt="" decoding="async">`).join("");
+  cadre.appendChild(rotation);
+  const vues = rotation.querySelectorAll("img");
+  const photo = cadre.querySelector("img");
+  let vueActive = -1;
+  function montrerVue(i) {            // 0 = photo d’origine, 1…8 = vues tournées
+    if (i === vueActive) return;
+    vueActive = i;
+    photo.style.visibility = i === 0 ? "visible" : "hidden";
+    vues.forEach((v, k) => (v.style.visibility = k === i - 1 ? "visible" : "hidden"));
+  }
+  montrerVue(0);
+
+  const textes = auteur.querySelectorAll(".bloc-1, .bloc-2, .bloc-3, .bloc-4, .bloc-6");
+  const etat = { vue: 0 };
+
+  gsap.timeline({
+    scrollTrigger: {
+      trigger: auteur,
+      // début calculé depuis la couverture (l’écran auteur est décalé pendant l’animation précédente)
+      start: () => {
+        const couv = document.querySelector(".section-couverture");
+        const bloc = couv.parentElement.classList.contains("pin-spacer") ? couv.parentElement : couv;
+        return bloc.getBoundingClientRect().top + window.scrollY + couv.offsetHeight;
+      },
+      end: () => "+=" + auteur.offsetHeight,
+      pin: true,
+      pinSpacing: false,
+      scrub: 0.4,
+      refreshPriority: 2,
+      invalidateOnRefresh: true,
+      onRefreshInit: () => intro.style.setProperty("--decal", "0px"),
+      onRefresh: placerFigure,
+      // l’introduction attend en haut, derrière l’écran auteur
+      onUpdate: (st) => {
+        intro.style.setProperty("--decal", -(1 - st.progress) * auteur.offsetHeight + "px");
+        auteur.classList.toggle("sans-deco", st.progress > 0.1);
+      },
+      onLeave: () => intro.style.setProperty("--decal", "0px"),
+      onLeaveBack: () => { intro.style.setProperty("--decal", "0px"); auteur.classList.remove("sans-deco"); },
+    },
+  })
+    .to(textes, { autoAlpha: 0, y: -30, duration: 0.15, ease: "none" }, 0)
+    .to(etat, { vue: 8, duration: 0.65, ease: "none", onUpdate: () => montrerVue(Math.round(etat.vue)) }, 0.1)
+    .to(cadre, { opacity: 0.15, duration: 0.12, ease: "none" }, 0.78)
+    .to(auteur, { autoAlpha: 0, duration: 0.08, ease: "none" }, 0.92);
 })();
