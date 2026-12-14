@@ -784,3 +784,6 @@ em { font-style: normal; }
 .carte { grid-template-rows: 31px auto auto auto auto auto; }
 .onglets { height: 31px; }
 .onglet { height: 31px; padding-top: 0; line-height: 31px; border-radius: 6px 6px 0 0; }
+
+/* Auteur : 3 lignes comme dans la maquette (Geist Pixel 16, interligne 120 %, approche −2,3 %) */
+.section-auteur .bloc-4 { font-size: 16px; line-height: 1.2; letter-spacing: -0.023em; white-space: nowrap; }
