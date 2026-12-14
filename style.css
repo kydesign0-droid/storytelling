@@ -917,7 +917,10 @@ em { font-style: normal; }
 }
 .section-fin > :last-child { align-self: end; }
 
-/* cartes 2000 et 2010 : période et nombre d’interfaces plus près de la machine
-   (même écart ≈ 14 px que sur les cartes 60-70, 80 et 90) — sans déplacer le reste */
-#dec-2000 .periode, #dec-2000 .nombre,
-#dec-2010 .periode, #dec-2010 .nombre { top: 36px; }
+/* cartes 2000 et 2010 : la machine et tout ce qui suit remontent vers la période
+   (même écart ≈ 14 px que sur les cartes 60-70, 80 et 90) */
+#dec-2000 .ecran { margin-top: -96px; }
+#dec-2010 .ecran { margin-top: -80px; }
+
+/* introduction : texte plus haut (centré dans la partie visible de l’écran) */
+.section-introduction { align-content: start; padding-top: calc(110px + env(safe-area-inset-top, 0px)); }
