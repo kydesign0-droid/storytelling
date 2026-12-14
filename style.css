@@ -805,3 +805,19 @@ em { font-style: normal; }
 .carte .souvenirs-titre a { font-family: var(--mono); font-size: 16px; line-height: 1.4; color: var(--orange); }
 .carte .souvenirs-citation { font-family: var(--pixel); color: var(--bleu-texte); }
 .carte .souvenirs .bouton { font-family: var(--pixel); font-size: 16px; line-height: 1.4; }
+
+/* =========================================================
+   ONGLETS À LA HAUTEUR DU BOUTON MENU (31px), alignés avec lui
+   ========================================================= */
+.carte { grid-template-rows: 31px auto auto auto auto auto; }
+.onglets { height: 31px; }
+.onglet {
+  height: 31px;
+  padding-top: 0;
+  line-height: 31px;
+  border-radius: 6px 6px 0 0;
+}
+/* texte centré dans la partie visible de l’onglet (le suivant recouvre sa droite) */
+.onglet { padding: 0 24px 0 4px; font-size: clamp(13px, calc(var(--pas) * 0.29), 16px); }
+.onglet.avenir { padding: 0 4px 0 24px; }
+.onglet.active { padding: 0 14px; }
