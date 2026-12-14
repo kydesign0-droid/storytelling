@@ -787,3 +787,26 @@ em { font-style: normal; }
 
 /* Auteur : 3 lignes comme dans la maquette (Geist Pixel 16, interligne 120 %, approche −2,3 %) */
 .section-auteur .bloc-4 { font-size: 16px; line-height: 1.2; letter-spacing: -0.023em; white-space: nowrap; }
+
+/* =========================================================
+   ENTRÉE : plongeon dans les dossiers au scroll
+   ========================================================= */
+.section-entree { overflow: hidden; z-index: 10; }  /* au-dessus de la 1re carte pendant le plongeon */
+.section-entree .dossier img { will-change: transform; }
+
+/* ENTRÉE : composition de la maquette (écran 393 × 852)
+   texte x 24 / y 43 / largeur 274 — dossiers y 294 */
+.section-entree { padding-top: calc(43px + env(safe-area-inset-top, 0px)); }
+.section-entree > p {
+  grid-column: 1 / 5;
+  max-width: 274px;
+  font-family: var(--pixel);
+  font-size: 16px; line-height: 1.2; letter-spacing: -0.023em;
+  position: relative; z-index: 2;
+}
+.section-entree .dossier {
+  position: absolute; left: 0; right: 0;
+  top: calc(294px + env(safe-area-inset-top, 0px));
+  margin: 0;
+  grid-area: auto;   /* sinon la position se calcule depuis la cellule de grille */
+}

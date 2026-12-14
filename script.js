@@ -710,3 +710,35 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
     else if (pz.classList.contains("ouvert")) fermerZoom();
   });
 })();
+
+
+/* =========================================================
+   ENTRÉE : au scroll, on « plonge » dans les dossiers.
+   Pendant le plongeon, la première carte remonte derrière (cachée) ;
+   à la fin, l’écran des dossiers s’efface et la carte 60-70 est déjà là,
+   puis le défilement des cartes continue normalement.
+   ========================================================= */
+(function () {
+  const section = document.querySelector(".section-entree");
+  const img = section && section.querySelector(".dossier img");
+  if (!img || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const textes = section.querySelectorAll(":scope > p, :scope > blockquote, :scope > ul");
+
+  gsap.timeline({
+    scrollTrigger: {
+      trigger: section,
+      start: "top top",
+      end: () => "+=" + section.offsetHeight,   // = le temps que la 1re carte arrive en haut
+      pin: true,
+      pinSpacing: false,                          // la frise remonte sous les dossiers
+      scrub: 0.6,
+      refreshPriority: 1,
+      invalidateOnRefresh: true,
+    },
+  })
+    .to(textes, { opacity: 0, y: -40, duration: 0.3, ease: "none" }, 0)
+    .to(img, { scale: 9, transformOrigin: "50% 60%", duration: 0.9, ease: "power2.in" }, 0)
+    // l’écran des dossiers s’efface quand la carte 60-70 est presque en place
+    .to(section, { opacity: 0, duration: 0.18, ease: "power1.in" }, 0.82);
+})();
