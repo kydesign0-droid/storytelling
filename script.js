@@ -201,7 +201,10 @@ cartes.forEach((carte, i) => {
 
   const st = ScrollTrigger.create({
     trigger: carte,
-    start: "top top",
+    // carte plus haute que l’écran : elle défile jusqu’en bas (bouton visible)
+    // avant de s’arrêter et d’être recouverte par la suivante
+    start: () => (carte.offsetHeight > window.innerHeight ? "bottom bottom" : "top top"),
+    invalidateOnRefresh: true,
     pin: i < cartes.length - 1,  
     pinSpacing: false,
     onEnter: () => scramble(periode, textePeriode, 0.8),
