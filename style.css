@@ -908,3 +908,16 @@ em { font-style: normal; }
   top: calc(294px + env(safe-area-inset-top, 0px));
 }
 .section-introduction > .bref-clone { opacity: 0; visibility: hidden; }
+
+/* FIN : écran complet (on ne voit plus le bas de la dernière carte au-dessus) */
+.section-fin {
+  min-height: 100lvh;
+  padding-top: calc(80px + env(safe-area-inset-top, 0px));
+  align-content: start;
+}
+.section-fin > :last-child { align-self: end; }
+
+/* cartes 2000 et 2010 : période et nombre d’interfaces plus près de la machine
+   (même écart ≈ 14 px que sur les cartes 60-70, 80 et 90) — sans déplacer le reste */
+#dec-2000 .periode, #dec-2000 .nombre,
+#dec-2010 .periode, #dec-2010 .nombre { top: 36px; }
