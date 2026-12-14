@@ -276,3 +276,428 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
     allerA(lien.getAttribute("href"));
   });
 });
+
+/* =========================================================
+   ÉCRANS AJOUTÉS (maquette Figma)
+   1. Zoom : photo originale (bouton ⤢ de chaque carte)
+   2. Liste des souvenirs (« Tout lire → », menu « Tous les souvenirs »)
+   3. Saisie d’un souvenir (« + Ajouter mon souvenir »)
+   Fichier séparé, chargé après script.js : script.js n’est pas modifié.
+   ========================================================= */
+(() => {
+  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const D = (s) => (reduit ? 0 : s);   // durée d’animation (0 si mouvement réduit)
+
+  /* ---------- Descriptions des interfaces (mêmes textes que dans Figma) ---------- */
+  const DESCRIPTIONS = {
+    "Sketchpad": "Ivan Sutherland, MIT : le premier logiciel de dessin interactif, au crayon optique sur l’écran.",
+    "Teletext": "BBC : des pages d’infos textuelles diffusées avec le signal TV, consultées à la télécommande.",
+    "Xerox Alto": "Xerox PARC : premier ordinateur pensé pour l’interface graphique, avec souris et fenêtres.",
+    "Xerox Star": "Xerox : première machine commerciale avec bureau virtuel, icônes et dossiers.",
+    "Grid Compass": "GRiD Systems : l’un des premiers portables à clapet, embarqué jusque dans la navette spatiale.",
+    "Apple Lisa": "Apple : ordinateur à interface graphique et souris, ancêtre direct du Macintosh.",
+    "Apple «Classic» Mac OS": "Le système d’Apple : barre de menus, corbeille et fenêtres pilotées à la souris.",
+    "Apple Macintosh": "Apple : l’ordinateur grand public qui popularise la souris et l’interface graphique.",
+    "NoteCards": "Xerox PARC : un système d’hypertexte fait de fiches reliées entre elles.",
+    "Microsoft Windows": "Microsoft : Windows 1.0, des fenêtres juxtaposées posées sur MS-DOS.",
+    "Amiga Workbench": "Commodore : le bureau de l’Amiga, multitâche et en couleurs.",
+    "Canon Cat": "Jef Raskin : une machine dédiée au texte, sans souris, pilotée au clavier.",
+    "HyperCard": "Apple, Bill Atkinson : des piles de cartes interactives à programmer soi-même.",
+    "NeXTstep": "NeXT : le système de Steve Jobs, sur lequel naîtra le premier navigateur web.",
+    "Photoshop 1.0": "Adobe : le logiciel de retouche d’image, d’abord sur Macintosh.",
+    "WorldWideWeb": "Tim Berners-Lee, CERN : le premier navigateur web, qui sert aussi à éditer les pages.",
+    "Mac OS (System 7)": "Apple : couleurs, multitâche et alias pour le système du Macintosh.",
+    "Mosaic": "NCSA : le navigateur qui affiche images et texte sur la même page.",
+    "Newton": "Apple : un assistant personnel à stylet, avec reconnaissance d’écriture.",
+    "Magic Link PDA": "Sony : un assistant personnel sous Magic Cap, le système de General Magic.",
+    "Forget-me-not": "Rank Xerox EuroPARC : un appareil portable qui enregistre le quotidien pour aider la mémoire.",
+    "La presse investit le web": "Les journaux ouvrent leurs premiers sites et mettent l’actualité en ligne.",
+    "Windows 95": "Microsoft : arrivée du menu Démarrer et de la barre des tâches.",
+    "Yahoo!": "Un annuaire du web classé par thèmes, avant l’ère des moteurs de recherche.",
+    "Palm OS": "Palm : un agenda de poche, avec l’écriture Graffiti au stylet.",
+    "Le Monde": "Le quotidien français arrive sur le web avec lemonde.fr.",
+    "Macromedia Flash 1.0 (FutureSplash)": "Macromedia rachète FutureSplash : des animations vectorielles pour le web.",
+    "Mac OS X": "Apple : l’interface Aqua, ses boutons translucides et le Dock.",
+    "iTunes": "Apple : un logiciel pour ranger et écouter sa musique numérique.",
+    "Second Life": "Linden Lab : un monde virtuel en 3D peuplé d’avatars.",
+    "YouTube": "Une plateforme où chacun peut publier et partager ses vidéos.",
+    "Netvibes": "Une page d’accueil personnalisable, créée en France par Tariq Krim.",
+    "OLPC, Pentagram": "One Laptop per Child : un portable pour les enfants, à l’interface conçue avec Pentagram.",
+    "Amazon Kindle": "Amazon : une liseuse à encre électronique.",
+    "Apple iPhone": "Apple : un smartphone à écran multitouch, sans clavier physique.",
+    "Android 1.0": "Google : le système mobile ouvert, lancé sur le T-Mobile G1.",
+    "Microsoft Surface": "Microsoft : une table tactile qui réagit aux doigts et aux objets posés dessus.",
+    "Apple iPad": "Apple : une tablette tactile, entre smartphone et ordinateur.",
+    "Microsoft Kinect": "Microsoft : une caméra pour Xbox 360 qui se pilote avec les gestes du corps.",
+    "Google TV": "Google : le web et les applis sur l’écran de télévision.",
+    "Windows Phone 7": "Microsoft : l’interface Metro, faite de tuiles et de typographie.",
+    "Windows 8": "Microsoft : l’écran d’accueil à tuiles arrive sur l’ordinateur.",
+    "Google Glass": "Google : des lunettes avec un petit écran devant l’œil.",
+    "Apple Watch": "Apple : une montre connectée pilotée par la couronne digitale.",
+  };
+
+  /* Souvenirs d’exemple (comme dans la maquette) */
+  const SOUVENIRS_EXEMPLE = [
+    { qui: "Léa M.", role: "Étudiante en design", date: "il y a 2 j", avatar: "", texte: "« J’ai découvert Sketchpad en cours : un crayon optique dès 1963 ! »" },
+    { qui: "Bernard K.", role: "Ingénieur retraité", date: "il y a 1 sem.", avatar: "orange", texte: "« Mon père a vu une démo de Sketchpad au MIT. Voici une photo de l’époque. »", photo: "images/couleur/1963-sketchpad.png" },
+    { qui: "Inès T.", role: "UX designer", date: "il y a 3 sem.", avatar: "rouge", texte: "« Le crayon lumineux est l’ancêtre direct du stylet. »" },
+  ];
+
+  const CROIX = '<svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="4" height="4"/><rect x="6" y="6" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/><rect x="14" y="14" width="4" height="4"/><rect x="18" y="18" width="4" height="4"/><rect x="18" y="2" width="4" height="4"/><rect x="14" y="6" width="4" height="4"/><rect x="6" y="14" width="4" height="4"/><rect x="2" y="18" width="4" height="4"/></svg>';
+
+  /* ---------- Outils ---------- */
+  const decouper = (dataNom) => {              // "1963 · Sketchpad" → { annee, nom }
+    const [annee, ...reste] = dataNom.split("·");
+    return { annee: annee.trim(), nom: reste.join("·").trim() };
+  };
+  const titreDe = (dataNom) => { const { annee, nom } = decouper(dataNom); return `${nom}, ${annee}`; };
+  const pad = (n) => String(n).padStart(2, "0");
+
+  let ouverts = 0;                              // bloque le défilement de la page sous les écrans
+  function verrouiller(oui) {
+    ouverts = Math.max(0, ouverts + (oui ? 1 : -1));
+    document.documentElement.style.overflow = ouverts ? "hidden" : "";
+  }
+  function brouiller(el, texte, duree = 0.6) {  // même effet que script.js
+    if (reduit || !window.ScrambleTextPlugin) { el.textContent = texte; return; }
+    gsap.to(el, { duration: duree, ease: "power2.inOut", overwrite: "auto",
+      scrambleText: { text: texte, chars: "upperAndLowerCase", revealDelay: 0.1, tweenLength: true } });
+  }
+
+  /* ---------- Création des écrans dans la page ---------- */
+  document.body.insertAdjacentHTML("beforeend", `
+    <div class="ecran-sup photo-zoom" id="photoZoom" role="dialog" aria-modal="true" aria-label="Photo originale" aria-hidden="true">
+      <div class="ecran-sup-voile"></div>
+      <div class="pz-contenu">
+        <div class="pz-tete">
+          <div><p class="pz-titre"></p><p class="pz-sous-titre">Photo originale</p></div>
+          <button class="pz-fermer" aria-label="Fermer">${CROIX}</button>
+        </div>
+        <div class="pz-photo"><img alt=""></div>
+        <div class="pz-nav">
+          <button class="pz-fleche pz-prec" aria-label="Photo précédente">‹</button>
+          <p class="pz-compteur"></p>
+          <button class="pz-fleche pz-suiv" aria-label="Photo suivante">›</button>
+        </div>
+        <p class="pz-description"></p>
+        <button class="bouton pz-ajouter">+ Ajouter mon souvenir</button>
+      </div>
+    </div>
+
+    <div class="ecran-sup feuille" id="feuilleSouvenirs" role="dialog" aria-modal="true" aria-label="Souvenirs" aria-hidden="true">
+      <div class="ecran-sup-voile"></div>
+      <div class="fs-panneau">
+        <div class="fs-poignee"></div>
+        <div class="fs-tete">
+          <div><p class="fs-titre">Souvenirs</p><p class="fs-sous-titre"></p></div>
+          <button class="fs-fermer" aria-label="Fermer">${CROIX}</button>
+        </div>
+        <div class="fs-filtres">
+          <button class="fs-filtre actif" data-filtre="tous">Tous</button>
+          <button class="fs-filtre" data-filtre="photo">Avec photo</button>
+        </div>
+        <div class="fs-liste"></div>
+        <div class="fs-barre"><button class="bouton fs-partager">+ Partager un souvenir</button></div>
+      </div>
+    </div>
+
+    <div class="ecran-sup feuille" id="feuilleSaisie" role="dialog" aria-modal="true" aria-label="Votre souvenir" aria-hidden="true">
+      <div class="ecran-sup-voile"></div>
+      <div class="fs-panneau">
+        <div class="fs-poignee"></div>
+        <div class="fs-tete">
+          <div><p class="fs-titre">Votre souvenir</p><p class="fs-sous-titre"></p></div>
+          <button class="fs-fermer" aria-label="Fermer">${CROIX}</button>
+        </div>
+        <form class="fs-saisie" novalidate>
+          <p class="fs-label">Vous êtes :</p>
+          <div class="fs-roles" role="group" aria-label="Vous êtes">
+            <button type="button" class="fs-role" aria-pressed="true">Étudiant·e</button>
+            <button type="button" class="fs-role" aria-pressed="false">Designer</button>
+            <button type="button" class="fs-role" aria-pressed="false">Autre</button>
+          </div>
+          <div class="fs-champ">
+            <textarea maxlength="500" placeholder="Écrivez votre souvenir…" aria-label="Votre souvenir"></textarea>
+            <span class="fs-compteur">0 / 500</span>
+          </div>
+          <div class="fs-photos">
+            <label class="fs-photo-ajout"><b>+</b>photo<input type="file" accept="image/jpeg,image/png" hidden multiple></label>
+            <span class="fs-photo-info">jpg, png · 3 max</span>
+          </div>
+          <button type="submit" class="fs-envoyer" disabled>Envoyer</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+  `);
+
+  /* =========================================================
+     Contexte : la carte / l’interface d’où l’on vient
+     ========================================================= */
+  let contexte = { carte: null, index: 0 };
+  function contexteDe(el) {
+    const carte = el.closest(".carte") || contexte.carte || document.querySelector(".carte");
+    const piste = carte.querySelector(".piste");
+    const index = Math.round(piste.scrollLeft / Math.max(1, piste.clientWidth));
+    return { carte, index };
+  }
+  const figuresDe = (carte) => [...carte.querySelectorAll(".piste figure")];
+
+  /* =========================================================
+     1. ZOOM : photo originale
+     ========================================================= */
+  const pz = document.getElementById("photoZoom");
+  const pzVoile = pz.querySelector(".ecran-sup-voile");
+  const pzContenu = pz.querySelector(".pz-contenu");
+  const pzPhoto = pz.querySelector(".pz-photo");
+  const pzImg = pzPhoto.querySelector("img");
+  const pzTitre = pz.querySelector(".pz-titre");
+  const pzCompteur = pz.querySelector(".pz-compteur");
+  const pzDescription = pz.querySelector(".pz-description");
+  let pzIndex = 0, pzCarte = null, pzBouton = null;
+
+  function remplirZoom(i, sens = 0) {
+    const figures = figuresDe(pzCarte);
+    pzIndex = (i + figures.length) % figures.length;
+    const fig = figures[pzIndex];
+    const { nom } = decouper(fig.dataset.nom);
+    const src = fig.querySelector("img").getAttribute("src").replace("/pixel/", "/couleur/");
+    pzCompteur.textContent = `${pad(pzIndex + 1)} / ${pad(figures.length)}`;
+    brouiller(pzTitre, titreDe(fig.dataset.nom), sens ? 0.6 : 0.8);
+
+    if (!sens) {
+      pzImg.src = src; pzImg.alt = titreDe(fig.dataset.nom);
+      pzDescription.textContent = DESCRIPTIONS[nom] || "";
+      return;
+    }
+    // la photo sort d’un côté et la suivante entre de l’autre
+    gsap.timeline()
+      .to([pzImg, pzDescription], { x: -40 * sens, autoAlpha: 0, duration: D(0.18), ease: "power2.in" })
+      .add(() => { pzImg.src = src; pzImg.alt = titreDe(fig.dataset.nom); pzDescription.textContent = DESCRIPTIONS[nom] || ""; })
+      .fromTo([pzImg, pzDescription], { x: 40 * sens, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: D(0.3), ease: "power3.out", stagger: 0.05 });
+  }
+
+  function ouvrirZoom(bouton) {
+    const c = contexteDe(bouton);
+    pzCarte = c.carte; pzBouton = bouton;
+    remplirZoom(c.index);
+    pz.classList.add("ouvert"); pz.setAttribute("aria-hidden", "false"); verrouiller(true);
+
+    // la photo s’agrandit depuis le bouton ⤢
+    const r = bouton.getBoundingClientRect(), p = pzPhoto.getBoundingClientRect();
+    gsap.timeline()
+      .fromTo(pzVoile, { opacity: 0 }, { opacity: 1, duration: D(0.3), ease: "power2.out" }, 0)
+      .fromTo(pzPhoto,
+        { x: r.left + r.width / 2 - (p.left + p.width / 2), y: r.top + r.height / 2 - (p.top + p.height / 2), scale: 0.12, autoAlpha: 0 },
+        { x: 0, y: 0, scale: 1, autoAlpha: 1, duration: D(0.5), ease: "expo.out" }, 0)
+      .fromTo(pzContenu.querySelectorAll(".pz-tete, .pz-nav, .pz-description, .pz-ajouter"),
+        { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: D(0.4), ease: "power3.out", stagger: 0.05 }, 0.15);
+    pz.querySelector(".pz-fermer").focus({ preventScroll: true });
+  }
+
+  function fermerZoom() {
+    if (!pz.classList.contains("ouvert")) return;
+    // la carte reste synchronisée avec la dernière photo regardée
+    const piste = pzCarte.querySelector(".piste");
+    piste.scrollTo({ left: pzIndex * piste.clientWidth, behavior: "auto" });
+    const r = pzBouton.getBoundingClientRect(), p = pzPhoto.getBoundingClientRect();
+    gsap.timeline({ onComplete: () => { pz.classList.remove("ouvert"); pz.setAttribute("aria-hidden", "true"); verrouiller(false); pzBouton.focus({ preventScroll: true }); } })
+      .to(pzContenu.querySelectorAll(".pz-tete, .pz-nav, .pz-description, .pz-ajouter"), { autoAlpha: 0, duration: D(0.15) }, 0)
+      .to(pzPhoto, { x: r.left + r.width / 2 - (p.left + p.width / 2), y: r.top + r.height / 2 - (p.top + p.height / 2), scale: 0.12, autoAlpha: 0, duration: D(0.35), ease: "power3.in" }, 0)
+      .to(pzVoile, { opacity: 0, duration: D(0.25) }, 0.1);
+  }
+
+  document.querySelectorAll(".carte .zoom").forEach((b) => b.addEventListener("click", () => ouvrirZoom(b)));
+  pz.querySelector(".pz-fermer").addEventListener("click", fermerZoom);
+  pz.querySelector(".pz-prec").addEventListener("click", () => remplirZoom(pzIndex - 1, -1));
+  pz.querySelector(".pz-suiv").addEventListener("click", () => remplirZoom(pzIndex + 1, 1));
+  pz.querySelector(".pz-ajouter").addEventListener("click", () => ouvrirSaisie(pzCarte, pzIndex));
+
+  // glisser la photo à gauche / à droite
+  let departX = null;
+  pzPhoto.addEventListener("pointerdown", (e) => { departX = e.clientX; });
+  pzPhoto.addEventListener("pointerup", (e) => {
+    if (departX === null) return;
+    const dx = e.clientX - departX; departX = null;
+    if (Math.abs(dx) > 40) remplirZoom(pzIndex + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  });
+  pzPhoto.addEventListener("pointercancel", () => { departX = null; });
+
+  /* =========================================================
+     2 & 3. Feuilles qui montent du bas
+     ========================================================= */
+  function ouvrirFeuille(f) {
+    f.classList.add("ouvert"); f.setAttribute("aria-hidden", "false"); verrouiller(true);
+    gsap.timeline()
+      .fromTo(f.querySelector(".ecran-sup-voile"), { opacity: 0 }, { opacity: 1, duration: D(0.3) }, 0)
+      .fromTo(f.querySelector(".fs-panneau"), { yPercent: 100 }, { yPercent: 0, duration: D(0.45), ease: "power3.out" }, 0)
+      .fromTo(f.querySelectorAll(".fs-tete, .fs-filtres, .fs-souvenir, .fs-saisie > *"),
+        { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: D(0.35), ease: "power2.out", stagger: 0.03 }, 0.15);
+  }
+  function fermerFeuille(f, ensuite) {
+    if (!f.classList.contains("ouvert")) { ensuite && ensuite(); return; }
+    gsap.timeline({ onComplete: () => { f.classList.remove("ouvert"); f.setAttribute("aria-hidden", "true"); verrouiller(false); ensuite && ensuite(); } })
+      .to(f.querySelector(".fs-panneau"), { yPercent: 100, duration: D(0.35), ease: "power3.in" }, 0)
+      .to(f.querySelector(".ecran-sup-voile"), { opacity: 0, duration: D(0.25) }, 0.1);
+  }
+  gsap.set(".fs-panneau", { yPercent: 100 });
+  document.querySelectorAll(".feuille").forEach((f) => {
+    f.querySelector(".fs-fermer").addEventListener("click", () => fermerFeuille(f));
+    f.querySelector(".ecran-sup-voile").addEventListener("click", () => fermerFeuille(f));
+  });
+
+  /* ---------- 2. Liste des souvenirs ---------- */
+  const fsSouv = document.getElementById("feuilleSouvenirs");
+  const fsListe = fsSouv.querySelector(".fs-liste");
+  const ajoutes = [];                            // souvenirs ajoutés pendant la visite
+  let filtre = "tous";
+
+  function carteSouvenir(s) {
+    return `<article class="fs-souvenir">
+      <div class="fs-avatar ${s.avatar || ""}"></div>
+      <div><p class="fs-qui">${s.qui}</p><p class="fs-role-date">${s.role} · ${s.date}</p></div>
+      <p class="fs-texte">${s.texte}</p>
+      ${s.photo ? `<img src="${s.photo}" alt="Photo jointe au souvenir">` : ""}
+    </article>`;
+  }
+  function remplirSouvenirs() {
+    let liste = [...ajoutes];
+    // le souvenir affiché sur la carte d’origine passe en premier
+    if (contexte.carte) {
+      const cit = contexte.carte.querySelector(".souvenirs-citation")?.textContent.trim();
+      const aut = contexte.carte.querySelector(".souvenirs-auteur")?.textContent.trim();
+      if (cit && aut) {
+        const [qui, ...role] = aut.split(",");
+        liste.push({ qui: qui.trim(), role: (role.join(",").trim() || "Visiteur"), date: "récemment", texte: cit });
+      }
+    }
+    // les souvenirs d’exemple de la maquette parlent de Sketchpad : seulement pour les années 60-70
+    if (!contexte.carte || contexte.carte.id === "dec-6070")
+      liste = liste.concat(SOUVENIRS_EXEMPLE.filter((s) => !liste.some((l) => l.texte === s.texte)));
+    if (filtre === "photo") liste = liste.filter((s) => s.photo);
+    fsListe.innerHTML = liste.length ? liste.map(carteSouvenir).join("") : `<p class="fs-vide">${filtre === "photo" ? "Aucun souvenir avec photo pour l’instant." : "Soyez le premier à partager un souvenir."}</p>`;
+  }
+  function ouvrirSouvenirs(depuis) {
+    if (depuis) contexte = contexteDe(depuis);
+    const carte = contexte.carte || document.querySelector(".carte");
+    const fig = figuresDe(carte)[contexte.index] || figuresDe(carte)[0];
+    const nb = (carte.querySelector(".souvenirs-titre")?.textContent.match(/\((\d+)\)/) || [])[1];
+    fsSouv.querySelector(".fs-sous-titre").textContent =
+      `${titreDe(fig.dataset.nom)}${nb ? " — " + (Number(nb) + ajoutes.length) + ((Number(nb) + ajoutes.length) > 1 ? " témoignages" : " témoignage") : ""}`;
+    remplirSouvenirs();
+    ouvrirFeuille(fsSouv);
+  }
+  fsSouv.querySelectorAll(".fs-filtre").forEach((b) => b.addEventListener("click", () => {
+    filtre = b.dataset.filtre;
+    fsSouv.querySelectorAll(".fs-filtre").forEach((x) => x.classList.toggle("actif", x === b));
+    remplirSouvenirs();
+    gsap.fromTo(fsListe.children, { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: D(0.3), stagger: 0.03 });
+  }));
+  fsSouv.querySelector(".fs-partager").addEventListener("click", () =>
+    fermerFeuille(fsSouv, () => ouvrirSaisie(contexte.carte, contexte.index)));
+
+  document.querySelectorAll(".souvenirs-titre a").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault(); ouvrirSouvenirs(a);
+  }));
+
+  /* ---------- 3. Saisie d’un souvenir ---------- */
+  const fsSaisie = document.getElementById("feuilleSaisie");
+  const form = fsSaisie.querySelector("form");
+  const champ = fsSaisie.querySelector(".fs-champ");
+  const zone = champ.querySelector("textarea");
+  const compteur = fsSaisie.querySelector(".fs-compteur");
+  const envoyer = fsSaisie.querySelector(".fs-envoyer");
+  const photos = fsSaisie.querySelector(".fs-photos");
+  const ajoutPhoto = photos.querySelector(".fs-photo-ajout");
+  const input = photos.querySelector("input");
+  let fichiers = [];
+
+  function ouvrirSaisie(carte, index) {
+    if (carte) contexte = { carte, index: index ?? 0 };
+    const c = contexte.carte || document.querySelector(".carte");
+    const fig = figuresDe(c)[contexte.index] || figuresDe(c)[0];
+    fsSaisie.querySelector(".fs-sous-titre").textContent = `Sur ${titreDe(fig.dataset.nom)}`;
+    // si le zoom est ouvert, on le ferme d’abord
+    if (pz.classList.contains("ouvert")) { fermerZoom(); setTimeout(() => ouvrirFeuille(fsSaisie), reduit ? 0 : 380); }
+    else ouvrirFeuille(fsSaisie);
+  }
+
+  // choix du rôle : un seul à la fois, petit rebond
+  fsSaisie.querySelectorAll(".fs-role").forEach((b) => b.addEventListener("click", () => {
+    fsSaisie.querySelectorAll(".fs-role").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    gsap.fromTo(b, { scale: 0.94 }, { scale: 1, duration: D(0.25), ease: "back.out(3)" });
+  }));
+
+  // champ : vide → actif (contour orange) → rempli (compteur)
+  const majChamp = () => {
+    const n = zone.value.length;
+    compteur.textContent = `${n} / 500`;
+    envoyer.disabled = zone.value.trim().length === 0;
+  };
+  zone.addEventListener("focus", () => champ.classList.add("actif"));
+  zone.addEventListener("blur", () => champ.classList.remove("actif"));
+  zone.addEventListener("input", majChamp);
+
+  // photos jointes (aperçu local, 3 max)
+  function dessinerPhotos() {
+    photos.querySelectorAll(".fs-vignette").forEach((v) => v.remove());
+    fichiers.forEach((f, i) => {
+      const v = document.createElement("div"); v.className = "fs-vignette";
+      v.innerHTML = `<img src="${f.url}" alt="Photo jointe ${i + 1}"><button type="button" aria-label="Supprimer la photo">×</button>`;
+      v.querySelector("button").addEventListener("click", () => { URL.revokeObjectURL(f.url); fichiers.splice(i, 1); dessinerPhotos(); });
+      photos.insertBefore(v, ajoutPhoto);
+    });
+    ajoutPhoto.style.display = fichiers.length >= 3 ? "none" : "";
+  }
+  input.addEventListener("change", () => {
+    [...input.files].slice(0, 3 - fichiers.length).forEach((f) => fichiers.push({ url: URL.createObjectURL(f) }));
+    input.value = ""; dessinerPhotos();
+    gsap.fromTo(photos.querySelectorAll(".fs-vignette"), { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: D(0.3), ease: "back.out(2)", stagger: 0.05 });
+  });
+
+  // envoi : le souvenir s’ajoute à la liste (pendant la visite)
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (envoyer.disabled) return;
+    const role = fsSaisie.querySelector('.fs-role[aria-pressed="true"]').textContent;
+    ajoutes.unshift({ qui: "Vous", role, date: "à l’instant", avatar: "orange", texte: `« ${zone.value.trim()} »`, photo: fichiers[0]?.url });
+    zone.value = ""; fichiers = []; dessinerPhotos(); majChamp();
+    fermerFeuille(fsSaisie, () => afficherToast("Merci ! Votre souvenir a été ajouté."));
+  });
+
+  // tous les boutons « + Ajouter mon souvenir » des cartes
+  document.querySelectorAll(".carte .souvenirs .bouton").forEach((b) => b.addEventListener("click", () => {
+    const c = contexteDe(b); ouvrirSaisie(c.carte, c.index);
+  }));
+
+  /* ---------- Message de confirmation ---------- */
+  const toast = document.querySelector(".toast");
+  function afficherToast(texte) {
+    toast.textContent = texte;
+    gsap.timeline()
+      .to(toast, { y: 0, duration: D(0.4), ease: "back.out(1.6)" })
+      .to(toast, { y: 140, duration: D(0.3), ease: "power2.in" }, "+=2.2");
+  }
+  gsap.set(toast, { xPercent: -50, y: 140 });
+
+  /* ---------- Menu « Tous les souvenirs » ---------- */
+  // script.js appelle allerA("#souvenirs") : on ouvre la liste au lieu de défiler
+  if (typeof allerA === "function") {
+    const allerAOrigine = allerA;
+    // eslint-disable-next-line no-global-assign
+    allerA = function (selecteur) {
+      if (selecteur === "#souvenirs") { setTimeout(() => ouvrirSouvenirs(), reduit ? 0 : 450); return; }
+      allerAOrigine(selecteur);
+    };
+  }
+
+
+  /* ---------- Échap ferme l’écran du dessus ---------- */
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (fsSaisie.classList.contains("ouvert")) fermerFeuille(fsSaisie);
+    else if (fsSouv.classList.contains("ouvert")) fermerFeuille(fsSouv);
+    else if (pz.classList.contains("ouvert")) fermerZoom();
+  });
+})();
