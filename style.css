@@ -765,58 +765,15 @@ em { font-style: normal; }
   background: url("images/Pixel_3.png") left top / contain no-repeat;
 }
 
-/* =========================================================
-   ADAPTATION AUX PETITS ÉCRANS (ex. 360 × 640–700)
-   - la machine rétrécit pour que toute la carte tienne dans l’écran
-     (largeur calculée dans script.js → variable --w-ecran)
-   - les onglets se resserrent pour ne pas passer sous le menu
-   ========================================================= */
-.carte .ecran {
-  --w: var(--w-ecran, calc(100% + 2 * var(--marge)));
-  width: var(--w);
-  margin-left: calc((100% - var(--w)) / 2);
-  margin-right: calc((100% - var(--w)) / 2);
-}
-#dec-6070 .ecran { margin-top: calc(0px - var(--tire-haut, 0px)); margin-bottom: calc(var(--w) * -14 / 393 - var(--tire-bas, 0px)); }
-#dec-80   .ecran { margin-top: calc(var(--w) * -75 / 393 - var(--tire-haut, 0px)); margin-bottom: calc(var(--w) * -1 / 393 - var(--tire-bas, 0px)); }
-#dec-90   .ecran { margin-top: calc(var(--w) * -28 / 393 - var(--tire-haut, 0px)); margin-bottom: calc(var(--w) * -28 / 393 - var(--tire-bas, 0px)); }
-#dec-2000 .ecran { margin-top: calc(var(--w) * -60 / 393 - var(--tire-haut, 0px)); margin-bottom: calc(var(--w) * -77 / 393 - var(--tire-bas, 0px)); }
-#dec-2010 .ecran { margin-top: calc(var(--w) * -44 / 393 - var(--tire-haut, 0px)); margin-bottom: calc(var(--w) * -27 / 393 - var(--tire-bas, 0px)); }
-
-/* onglets : pas de chevauchement avec le bouton menu (73px) */
-.onglets { --pas: min(56px, calc((100% - 111px) / 5)); }
-.onglet { width: calc(var(--pas) + 24px); }
-.onglet:nth-of-type(1) { left: 14px !important; }
-.onglet:nth-of-type(2) { left: calc(14px + var(--pas)) !important; }
-.onglet:nth-of-type(3) { left: calc(14px + 2 * var(--pas)) !important; }
-.onglet:nth-of-type(4) { left: calc(14px + 3 * var(--pas)) !important; }
-.onglet:nth-of-type(5) { left: calc(14px + 4 * var(--pas)) !important; }
 
 /* =========================================================
-   TYPO DES CARTES (valeurs de la maquette Figma, interligne 140 %)
+   TYPO DES CARTES — valeurs exactes de la maquette Figma (interligne 140 %)
    ========================================================= */
 .carte .periode { font-family: var(--mono); font-size: 14px; line-height: 1.4; }
 .carte .nombre, .carte .compteur { font-family: var(--mono); font-size: 14px; line-height: 1.4; color: var(--bleu-3); }
 .carte .nom { font-family: var(--pixel); font-size: 24px; line-height: 1.4; overflow-wrap: normal; }
 .carte .souvenirs-titre { font-family: var(--mono); font-size: 14px; line-height: 1.4; }
-.carte .souvenirs-citation { font-size: 16px; line-height: 1.4; }
-.carte .souvenirs-auteur { font-family: var(--mono); font-size: 12px; line-height: 1.4; color: var(--bleu-3); }
 .carte .souvenirs-titre a { font-family: var(--mono); font-size: 16px; line-height: 1.4; color: var(--orange); }
-.carte .souvenirs-citation { font-family: var(--pixel); color: var(--bleu-texte); }
+.carte .souvenirs-citation { font-family: var(--pixel); font-size: 16px; line-height: 1.4; color: var(--bleu-texte); }
+.carte .souvenirs-auteur { font-family: var(--mono); font-size: 12px; line-height: 1.4; color: var(--bleu-3); }
 .carte .souvenirs .bouton { font-family: var(--pixel); font-size: 16px; line-height: 1.4; }
-
-/* =========================================================
-   ONGLETS À LA HAUTEUR DU BOUTON MENU (31px), alignés avec lui
-   ========================================================= */
-.carte { grid-template-rows: 31px auto auto auto auto auto; }
-.onglets { height: 31px; }
-.onglet {
-  height: 31px;
-  padding-top: 0;
-  line-height: 31px;
-  border-radius: 6px 6px 0 0;
-}
-/* texte centré dans la partie visible de l’onglet (le suivant recouvre sa droite) */
-.onglet { padding: 0 24px 0 4px; font-size: clamp(13px, calc(var(--pas) * 0.29), 16px); }
-.onglet.avenir { padding: 0 4px 0 24px; }
-.onglet.active { padding: 0 14px; }
