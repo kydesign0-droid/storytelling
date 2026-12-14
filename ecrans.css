@@ -1,0 +1,355 @@
+/* =========================================================
+   ÉCRANS AJOUTÉS (maquette Figma) : Zoom photo, Souvenirs,
+   Saisie d’un souvenir, états « appuyé » (mobile)
+   Fichier séparé : style.css n’est pas modifié.
+   ========================================================= */
+
+:root {
+  --orange-vif: #EF5C34;
+  --encre: rgba(6, 11, 38, .94);
+}
+
+/* ---------- Zone sûre (caméra / encoche) ---------- */
+.carte { padding-top: calc(23px + env(safe-area-inset-top, 0px)); }
+.menu-bouton { top: calc(23px + env(safe-area-inset-top, 0px)); }
+
+/* ---------- États « appuyé » (pas de survol sur mobile) ---------- */
+.bouton, .fleche, .zoom, .onglet, .menu-decennies a,
+.pz-fleche, .pz-fermer, .fs-fermer, .fs-filtre, .fs-role, .fs-photo-ajout, .fs-envoyer {
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease, transform .12s ease, opacity .15s ease;
+}
+.bouton:active, .fs-envoyer:active { background: var(--orange-vif); transform: scale(.98); }
+.fleche:active, .pz-fleche:active { background: var(--bleu-vif); transform: scale(.94); }
+.zoom:active { background: var(--bleu-1); transform: scale(.94); }
+.pz-fermer:active, .fs-fermer:active { background: var(--orange-vif); transform: scale(.94); }
+.onglet:active { transform: translateY(2px); }
+.bouton:disabled, .fs-envoyer:disabled { opacity: .4; transform: none; cursor: default; }
+
+/* ---------- Base commune des écrans superposés ---------- */
+.ecran-sup {
+  position: fixed;
+  inset: 0;
+  z-index: 110;                 /* au-dessus du bouton menu */
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+.ecran-sup.ouvert { visibility: visible; pointer-events: auto; }
+.ecran-sup-voile { position: absolute; inset: 0; background: var(--encre); opacity: 0; }
+
+/* =========================================================
+   1. ZOOM : photo originale
+   ========================================================= */
+.pz-contenu {
+  position: absolute; inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto auto;
+  gap: 14px;
+  padding: calc(56px + env(safe-area-inset-top, 0px)) var(--marge) 24px;
+}
+.pz-tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.pz-titre { font-family: var(--pixel); font-size: 24px; line-height: 1.15; }
+.pz-sous-titre { font-family: var(--mono); font-size: 12px; color: var(--bleu-3); margin-top: 4px; }
+.pz-fermer, .fs-fermer {
+  flex: 0 0 40px; width: 40px; height: 40px;
+  display: grid; place-items: center;
+  background: var(--orange);
+}
+.pz-fermer svg, .fs-fermer svg { width: 24px; height: 24px; fill: var(--blanc); }
+
+.pz-photo {
+  position: relative;
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 361 / 300;
+  background: #fff;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.pz-photo img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: contain;
+}
+.pz-nav { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; }
+.pz-fleche {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(80, 121, 206, .85);
+  font-family: var(--mono); font-size: 24px; line-height: 1;
+}
+.pz-compteur { text-align: center; font-family: var(--mono); font-size: 14px; color: var(--bleu-texte); }
+.pz-description { font-family: var(--mono); font-size: 14px; line-height: 1.5; min-height: 63px; }
+.pz-contenu .bouton { width: 100%; text-align: left; }
+
+/* =========================================================
+   2 & 3. FEUILLES (souvenirs + saisie) qui montent du bas
+   ========================================================= */
+.fs-panneau {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  max-height: calc(100% - 64px - env(safe-area-inset-top, 0px));
+  display: flex; flex-direction: column;
+  background: var(--bleu-nuit);
+}
+.fs-poignee { width: 40px; height: 4px; margin: 10px auto 0; background: var(--bleu-3); }
+.fs-tete { display: flex; justify-content: space-between; align-items: flex-start; padding: 14px var(--marge) 10px; }
+.fs-titre { font-family: var(--pixel); font-size: 24px; line-height: 1.2; }
+.fs-sous-titre { font-family: var(--mono); font-size: 12px; color: var(--bleu-3); margin-top: 2px; }
+.fs-fermer { background: transparent; }
+
+.fs-filtres {
+  display: flex; gap: 4px;
+  padding: 0 var(--marge) 12px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.fs-filtres::-webkit-scrollbar { display: none; }
+.fs-filtre {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border: 1px solid var(--bleu-vif);
+  font-family: var(--mono); font-size: 14px; color: var(--bleu-texte);
+}
+.fs-filtre.actif { background: var(--bleu-nuit); border-color: var(--blanc); color: var(--blanc); }
+
+.fs-liste {
+  flex: 1; overflow-y: auto;
+  padding: 0 var(--marge) 16px;
+  display: grid; gap: 10px; align-content: start;
+  overscroll-behavior: contain;
+}
+.fs-souvenir {
+  display: grid; grid-template-columns: 36px 1fr; column-gap: 12px; row-gap: 8px;
+  padding: 12px;
+  background: rgba(80, 121, 206, .18);
+}
+.fs-avatar {
+  width: 36px; height: 36px; position: relative;
+  background: var(--bleu-vif);
+}
+.fs-avatar::before, .fs-avatar::after {
+  content: ""; position: absolute; background: var(--blanc);
+}
+.fs-avatar::before { left: 9px; top: 10px; width: 6px; height: 6px; box-shadow: 12px 0 var(--blanc); }
+.fs-avatar::after  { left: 9px; top: 21px; width: 18px; height: 4px; }
+.fs-avatar.orange { background: var(--orange); }
+.fs-avatar.rouge  { background: var(--rouge); }
+.fs-qui { font-family: var(--pixel); font-size: 16px; }
+.fs-role-date { font-family: var(--mono); font-size: 12px; color: var(--bleu-3); }
+.fs-texte { grid-column: 1 / 3; font-family: var(--mono); font-size: 14px; line-height: 1.5; }
+.fs-souvenir img { grid-column: 1 / 3; width: 140px; height: 100px; object-fit: cover; }
+.fs-vide { font-family: var(--mono); font-size: 14px; color: var(--bleu-3); padding: 12px 0; }
+
+.fs-barre {
+  padding: 16px var(--marge) calc(16px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(80, 121, 206, .5);
+}
+.fs-barre .bouton { width: 100%; text-align: left; }
+
+/* ---------- Saisie d’un souvenir ---------- */
+.fs-saisie { padding: 0 var(--marge) calc(20px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; }
+.fs-label { font-family: var(--mono); font-size: 12px; color: var(--bleu-3); margin-bottom: 6px; }
+.fs-roles { display: flex; gap: 4px; margin-bottom: 14px; }
+.fs-role {
+  padding: 9px 16px;
+  border: 1px solid var(--bleu-vif);
+  font-family: var(--pixel); font-size: 14px;
+}
+.fs-role[aria-pressed="true"] { background: var(--bleu-vif); }
+
+.fs-champ {
+  position: relative;
+  border: 4px dashed rgba(255, 255, 255, .6);
+  transition: border-color .2s ease;
+}
+.fs-champ.actif { border-color: var(--orange); }
+.fs-champ textarea {
+  display: block; width: 100%; height: 128px;
+  padding: 14px 12px 28px;
+  background: transparent; border: 0; resize: none; outline: none;
+  color: var(--blanc);
+  font-family: var(--pixel); font-size: 16px; line-height: 1.4;
+  caret-color: var(--orange);
+}
+.fs-champ textarea::placeholder { color: var(--bleu-3); font-family: var(--mono); }
+.fs-compteur {
+  position: absolute; right: 12px; bottom: 8px;
+  font-family: var(--mono); font-size: 12px; color: var(--bleu-texte);
+}
+
+.fs-photos { display: flex; align-items: center; gap: 12px; margin: 14px 0; flex-wrap: wrap; }
+.fs-vignette { position: relative; width: 64px; height: 64px; }
+.fs-vignette img { width: 100%; height: 100%; object-fit: cover; }
+.fs-vignette button {
+  position: absolute; top: -6px; right: -6px;
+  width: 20px; height: 20px; background: var(--rouge);
+  font-family: var(--mono); font-size: 14px; line-height: 20px;
+}
+.fs-photo-ajout {
+  width: 64px; height: 64px;
+  border: 2px dashed var(--bleu-vif);
+  display: grid; place-content: center; text-align: center;
+  font-family: var(--mono); font-size: 12px; color: var(--bleu-texte);
+}
+.fs-photo-ajout b { font-family: var(--pixel); font-size: 24px; font-weight: 400; color: var(--blanc); line-height: 1; }
+.fs-photo-info { font-family: var(--mono); font-size: 12px; color: var(--bleu-3); }
+.fs-envoyer {
+  width: 100%; padding: 13px 16px;
+  background: var(--orange); color: var(--blanc);
+  font-family: var(--pixel); font-size: 16px;
+}
+
+/* ---------- Message de confirmation ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 120;
+  width: min(345px, calc(100vw - 48px));
+  padding: 14px 16px;
+  background: var(--bleu-vif); color: var(--blanc);
+  font-family: var(--pixel); font-size: 14px;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bouton, .fleche, .zoom, .onglet { transition: none; }
+}
+
+/* =========================================================
+   MACHINES PAR DÉCENNIE (comme dans la maquette)
+   60-70 garde moniteur.png ; les autres décennies ont leur machine.
+   ========================================================= */
+#dec-80 { --machine: url("images/machine-80.jpg"); }
+#dec-90 { --machine: url("images/machine-90.jpg"); }
+#dec-2000 { --machine: url("images/machine-2000.jpg"); }
+#dec-2010 { --machine: url("images/machine-2010.jpg"); }
+#dec-80 .ecran, #dec-90 .ecran, #dec-2000 .ecran, #dec-2010 .ecran { background: none; overflow: visible; }
+#dec-80 .ecran::before, #dec-90 .ecran::before, #dec-2000 .ecran::before, #dec-2010 .ecran::before {
+  content: ""; position: absolute; top: 0; height: 100%;
+  background: var(--machine) center / 100% 100% no-repeat;
+  pointer-events: none; z-index: 1;
+  mix-blend-mode: screen;   /* fond noir de l’image = transparent, l’écran laisse voir l’interface */
+}
+#dec-80 .piste, #dec-90 .piste, #dec-2000 .piste, #dec-2010 .piste { z-index: 0; }
+#dec-80 .fleche, #dec-80 .zoom, #dec-90 .fleche, #dec-90 .zoom, #dec-2000 .fleche, #dec-2000 .zoom, #dec-2010 .fleche, #dec-2010 .zoom { z-index: 2; }
+#dec-80 .zoom, #dec-90 .zoom, #dec-2000 .zoom, #dec-2010 .zoom { right: auto; bottom: auto; }
+#dec-80 .ecran { aspect-ratio: 393 / 540; }
+#dec-80 .ecran::before { left: -4.835%; width: 110.178%; }
+#dec-80 .piste { left: 11.196%; top: 25.37%; width: 77.863%; height: 41.296%; }
+#dec-80 .fleche { top: 42.407%; }
+#dec-80 .zoom { left: 74.555%; top: 57.407%; }
+#dec-90 .ecran { aspect-ratio: 393 / 520; }
+#dec-90 .ecran::before { left: -2.799%; width: 105.852%; }
+#dec-90 .piste { left: 16.794%; top: 13.654%; width: 66.158%; height: 31.731%; }
+#dec-90 .fleche { top: 28.077%; }
+#dec-90 .zoom { left: 69.211%; top: 35.769%; }
+#dec-2000 .ecran { aspect-ratio: 393 / 590; }
+#dec-2000 .ecran::before { left: -12.723%; width: 120.356%; }
+#dec-2000 .piste { left: 16.285%; top: 22.034%; width: 67.176%; height: 32.373%; }
+#dec-2000 .fleche { top: 39.661%; }
+#dec-2000 .zoom { left: 69.975%; top: 46.949%; }
+#dec-2010 .ecran { aspect-ratio: 393 / 518; }
+#dec-2010 .ecran::before { left: -2.545%; width: 105.344%; }
+#dec-2010 .piste { left: 5.089%; top: 19.884%; width: 90.076%; height: 38.61%; }
+#dec-2010 .fleche { top: 36.1%; }
+#dec-2010 .zoom { left: 77.608%; top: 48.842%; }
+
+/* =========================================================
+   CARTES : mêmes hauteurs que la maquette Figma (écran 393 × 852)
+   - plus d’espace étiré entre les lignes
+   - la machine remonte (elle chevauche le haut comme dans Figma)
+   - la pagination remonte sous l’écran de la machine
+   ========================================================= */
+.carte { align-content: start; }
+.carte .points, .carte .nom, .carte .compteur, .carte .souvenirs { position: relative; z-index: 3; }
+.carte .periode, .carte .nombre { position: relative; z-index: 3; }
+#dec-80   .ecran { margin-top: var(--m-ecran-80, -75px); }
+#dec-90   .ecran { margin-top: var(--m-ecran-90, -28px); }
+#dec-2000 .ecran { margin-top: var(--m-ecran-2000, -60px); }
+#dec-2010 .ecran { margin-top: var(--m-ecran-2010, -44px); }
+/* la pagination remonte : marge basse négative sur l’écran (même y que dans Figma) */
+#dec-6070 .ecran { margin-bottom: -14px; }
+#dec-80   .ecran { margin-bottom: -1px; }
+#dec-90   .ecran { margin-bottom: -28px; }
+#dec-2000 .ecran { margin-bottom: -77px; }
+#dec-2010 .ecran { margin-bottom: -27px; }
+
+/* =========================================================
+   COUVERTURE : vidéo glitch sur le bandeau des yeux
+   (position de « Video2 » dans la maquette, par rapport à l’image 393 × 496)
+   ========================================================= */
+.couverture-video {
+  position: absolute;
+  left: 15.01%; top: 25.4%;
+  width: 69.97%; height: 27.02%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* =========================================================
+   BLOC SOUVENIRS DES CARTES : cadre pixel + avatar + trombone
+   ========================================================= */
+.carte .souvenirs {
+  border: 0;
+  background: url("images/Cadre souvenirs (pixel).png") center / 100% 100% no-repeat;
+  padding: 20px 20px 18px;
+  grid-template-columns: 32px 1fr;
+  column-gap: 10px;
+  row-gap: 4px;
+}
+.carte .souvenirs > * { grid-column: 1 / -1; }
+.carte .souvenirs-citation, .carte .souvenirs-auteur { grid-column: 2; }
+/* avatar pixel (comme dans la maquette) */
+.carte .souvenirs::before {
+  content: "";
+  grid-column: 1; grid-row: 2 / span 2;
+  width: 32px; height: 32px; margin-top: 2px;
+  background:
+    linear-gradient(var(--blanc), var(--blanc)) 8px 9px / 6px 6px no-repeat,
+    linear-gradient(var(--blanc), var(--blanc)) 18px 9px / 6px 6px no-repeat,
+    linear-gradient(var(--blanc), var(--blanc)) 8px 19px / 16px 4px no-repeat,
+    var(--bleu-vif);
+}
+/* pas encore de souvenir : l’avatar reste affiché, seule la ligne auteur vide est masquée */
+.carte .souvenirs-auteur:empty { display: none; }
+.carte .souvenirs:has(.souvenirs-auteur:empty)::before { grid-row: 2; }
+/* bouton avec l’icône trombone pixel */
+.carte .souvenirs .bouton {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.carte .souvenirs .bouton::after {
+  content: "";
+  width: 24px; height: 24px; flex: 0 0 24px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' shape-rendering='crispEdges' fill='%23f9f9f9'%3E%3Cpath d='M14 2h4v2h-4zM18 4h2v2h-2zM12 4h2v2h-2zM20 6h2v4h-2zM10 6h2v2h-2zM18 10h2v2h-2zM8 8h2v2h-2zM16 12h2v2h-2zM6 10h2v2h-2zM14 14h2v2h-2zM4 12h2v2h-2zM12 16h2v2h-2zM2 14h2v4h-2zM10 18h2v2h-2zM4 18h2v2h-2zM6 20h4v2h-6v-2zM14 6h2v2h-2zM12 8h2v2h-2zM10 10h2v2h-2zM8 12h2v2h-2zM16 8h2v2h-2zM14 10h2v2h-2zM12 12h2v2h-2zM10 14h2v2h-2z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* =========================================================
+   MOTIFS PIXEL (comme dans la maquette)
+   Pixel_5 : bas de la couverture · Pixel_2 : bas de l’écran auteur
+   Pixel_3 : pictogramme de l’introduction
+   ========================================================= */
+.section-couverture::after,
+.section-auteur::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  z-index: 1;                 /* au-dessus de l’image, sous les textes et boutons */
+  background: center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.section-couverture::after {
+  background-image: url("images/Pixel_5.png");
+  aspect-ratio: 393 / 91;
+  bottom: 12.44%;             /* y = 655 sur 852 dans Figma */
+}
+.section-auteur::after {
+  background-image: url("images/Pixel_2.png");
+  aspect-ratio: 393 / 189;
+  bottom: 12.2%;              /* y = 559 sur 852 dans Figma */
+}
+.section-auteur .bloc-6 { position: relative; z-index: 2; }
+.section-introduction .pictogramme {
+  width: 92px; height: 115px;
+  background: url("images/Pixel_3.png") left top / contain no-repeat;
+}
