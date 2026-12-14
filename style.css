@@ -764,3 +764,44 @@ em { font-style: normal; }
   width: 92px; height: 115px;
   background: url("images/Pixel_3.png") left top / contain no-repeat;
 }
+
+/* =========================================================
+   ADAPTATION AUX PETITS ÉCRANS (ex. 360 × 640–700)
+   - la machine rétrécit pour que toute la carte tienne dans l’écran
+     (largeur calculée dans script.js → variable --w-ecran)
+   - les onglets se resserrent pour ne pas passer sous le menu
+   ========================================================= */
+.carte .ecran {
+  --w: var(--w-ecran, calc(100% + 2 * var(--marge)));
+  width: var(--w);
+  margin-left: calc((100% - var(--w)) / 2);
+  margin-right: calc((100% - var(--w)) / 2);
+}
+#dec-6070 .ecran { margin-top: 0; margin-bottom: calc(var(--w) * -14 / 393); }
+#dec-80   .ecran { margin-top: calc(var(--w) * -75 / 393); margin-bottom: calc(var(--w) * -1 / 393); }
+#dec-90   .ecran { margin-top: calc(var(--w) * -28 / 393); margin-bottom: calc(var(--w) * -28 / 393); }
+#dec-2000 .ecran { margin-top: calc(var(--w) * -60 / 393); margin-bottom: calc(var(--w) * -77 / 393); }
+#dec-2010 .ecran { margin-top: calc(var(--w) * -44 / 393); margin-bottom: calc(var(--w) * -27 / 393); }
+
+
+/* onglets : pas de chevauchement avec le bouton menu (73px) */
+.onglets { --pas: min(56px, calc((100% - 111px) / 5)); }
+.onglet { width: calc(var(--pas) + 24px); }
+.onglet:nth-of-type(1) { left: 14px !important; }
+.onglet:nth-of-type(2) { left: calc(14px + var(--pas)) !important; }
+.onglet:nth-of-type(3) { left: calc(14px + 2 * var(--pas)) !important; }
+.onglet:nth-of-type(4) { left: calc(14px + 3 * var(--pas)) !important; }
+.onglet:nth-of-type(5) { left: calc(14px + 4 * var(--pas)) !important; }
+
+/* =========================================================
+   TYPO DES CARTES (valeurs de la maquette Figma, interligne 140 %)
+   ========================================================= */
+.carte .periode { font-family: var(--mono); font-size: 14px; line-height: 1.4; }
+.carte .nombre, .carte .compteur { font-family: var(--mono); font-size: 14px; line-height: 1.4; color: var(--bleu-3); }
+.carte .nom { font-family: var(--pixel); font-size: 24px; line-height: 1.4; overflow-wrap: normal; }
+.carte .souvenirs-titre { font-family: var(--mono); font-size: 14px; line-height: 1.4; }
+.carte .souvenirs-citation { font-size: 16px; line-height: 1.4; }
+.carte .souvenirs-auteur { font-family: var(--mono); font-size: 12px; line-height: 1.4; color: var(--bleu-3); }
+.carte .souvenirs-titre a { font-family: var(--mono); font-size: 16px; line-height: 1.4; color: var(--orange); }
+.carte .souvenirs-citation { font-family: var(--pixel); color: var(--bleu-texte); }
+.carte .souvenirs .bouton { font-family: var(--pixel); font-size: 16px; line-height: 1.4; }

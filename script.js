@@ -88,6 +88,12 @@ menu.querySelectorAll("a[href^='#']").forEach((lien) => {
 
 
 /* TEXT SCRAMBLE*/
+// "1963 · Sketchpad" → "Sketchpad, 1963" (comme dans la maquette)
+function nomEtAnnee(dataNom) {
+  const [annee, ...reste] = dataNom.split("·");
+  return reste.length ? `${reste.join("·").trim()}, ${annee.trim()}` : dataNom;
+}
+
 function scramble(el, texte, duree = 1) {
   gsap.to(el, {
     duration: duree,
@@ -250,7 +256,7 @@ cartes.forEach((carte, i) => {
     courant = index;
     points.querySelectorAll("span").forEach((p, k) => p.classList.toggle("actif", k === index));
     compteur.textContent = String(index + 1).padStart(2, "0") + " / " + total;
-    scramble(nom, figures[index].dataset.nom, 0.6);
+    scramble(nom, nomEtAnnee(figures[index].dataset.nom), 0.6);
   }
   piste.addEventListener("scroll", majCarrousel);
 
@@ -700,4 +706,66 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
     else if (fsSouv.classList.contains("ouvert")) fermerFeuille(fsSouv);
     else if (pz.classList.contains("ouvert")) fermerZoom();
   });
+})();
+
+
+/* =========================================================
+   ADAPTATION AUX PETITS ÉCRANS
+   Si une carte est plus haute que l’écran, elle se resserre puis la machine
+   rétrécit, pour que le bouton « Ajouter mon souvenir » reste visible
+   avant que la carte suivante ne la recouvre.
+   (règles écrites dans une balise <style> : ScrollTrigger réécrit
+   le style des cartes épinglées)
+   ========================================================= */
+(function () {
+  const sonde = document.createElement("div");
+  sonde.style.cssText = "position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none";
+  document.body.appendChild(sonde);
+  const regles = document.createElement("style");
+  document.head.appendChild(regles);
+
+  function hauteurContenu(carte) {
+    const haut = carte.getBoundingClientRect().top;
+    const bas = carte.querySelector(".souvenirs").getBoundingClientRect().bottom;
+    return bas - haut + parseFloat(getComputedStyle(carte).paddingBottom);
+  }
+
+  function ajusterCartes() {
+    const H = sonde.offsetHeight || window.innerHeight;
+    const cartesTrop = [];
+    regles.textContent = "";
+    document.querySelectorAll(".carte").forEach((c) => {
+      if (c.id && c.querySelector(".ecran") && c.querySelector(".souvenirs") && hauteurContenu(c) > H) cartesTrop.push(c);
+    });
+    // 1) on resserre
+    regles.textContent = cartesTrop.map((c) => `#${c.id}{--compacte:1}`).join("") +
+      cartesTrop.map((c) => `#${c.id}.carte{row-gap:6px;padding-bottom:10px}#${c.id} .souvenirs{padding:14px 18px 12px;row-gap:2px}#${c.id} .souvenirs .bouton{margin-top:4px;padding-top:10px;padding-bottom:10px}`).join("");
+    // 2) la machine rétrécit juste assez
+    const largeurs = [];
+    cartesTrop.forEach((c) => {
+      const h = hauteurContenu(c);
+      if (h <= H) return;
+      const ecran = c.querySelector(".ecran");
+      const cs = getComputedStyle(ecran);
+      const W0 = ecran.offsetWidth;
+      const part = ecran.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+      const W = Math.max(W0 * 0.55, W0 * (part - (h - H)) / part);
+      largeurs.push(`#${c.id}{--w-ecran:${Math.floor(W)}px}`);
+    });
+    regles.textContent += largeurs.join("");
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }
+
+  let largeur = window.innerWidth, hauteur = sonde.offsetHeight, minuteur;
+  function siBesoin() {
+    const H = sonde.offsetHeight;
+    // on ignore l’apparition / disparition de la barre du navigateur
+    if (window.innerWidth === largeur && Math.abs(H - hauteur) < 2) return;
+    largeur = window.innerWidth; hauteur = H;
+    ajusterCartes();
+  }
+  window.addEventListener("resize", () => { clearTimeout(minuteur); minuteur = setTimeout(siBesoin, 150); });
+  window.addEventListener("load", ajusterCartes);
+  if (document.fonts) document.fonts.ready.then(ajusterCartes);
+  ajusterCartes();
 })();
