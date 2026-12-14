@@ -1,4 +1,3 @@
-/* POLICES*/
 @font-face {
   font-family: "Geist Pixel";
   src: url("fonts/GeistPixel-Regular.ttf") format("truetype");
@@ -11,14 +10,13 @@
   font-display: swap;
 }
 
-/*palette du projet*/
 :root {
-  --bleu-nuit: #002075;  
-  --bleu-fonce: #00154F; 
-  --bleu-1: #6A88C6;      
+  --bleu-nuit: #002075;
+  --bleu-fonce: #00154F;
+  --bleu-1: #6A88C6;
   --bleu-2: #829ACD;
   --bleu-3: #93A4C9;
-  --bleu-4: #B4C0DC;    
+  --bleu-4: #B4C0DC;
   --bleu-vif: #5079CE;
   --bleu-texte: #C9D2EA;
   --orange: #EF6834;
@@ -29,7 +27,7 @@
   --mono: "Geist Mono", monospace;
 
   --marge: 24px;
-  --largeur-max: 430px;  
+  --largeur-max: 430px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,8 +35,8 @@ html { scroll-behavior: auto; }
 body {
   background: #000;
   color: var(--blanc);
-  font-family: var(--pixel);  
-  font-size: 16px;          
+  font-family: var(--pixel);
+  font-size: 16px;
   line-height: 1.4;
 }
 main {
@@ -51,14 +49,13 @@ img { display: block; max-width: 100%; }
 a { color: var(--orange); }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
-em { font-style: normal; }  
+em { font-style: normal; }
 
-/* petits textes (12–14px) et flèches : Geist Mono */
 .petit, .indication, .menu-num, .menu-decennies a, .menu-pied p,
 .nombre, .compteur, .souvenirs-auteur, .partage button, .fleche { font-family: var(--mono); }
 
 .pixel  { font-family: var(--pixel); }
-.petit  { font-size: 12px; color: var(--bleu-texte); } 
+.petit  { font-size: 12px; color: var(--bleu-texte); }
 .accent { color: var(--orange); }
 .grand  { font-size: 48px; line-height: 1; }
 
@@ -74,10 +71,9 @@ em { font-style: normal; }
 .section {
   position: relative;
   min-height: 100svh;
-  padding: 80px var(--marge) 32px; 
+  padding: 80px var(--marge) 32px;
 }
 
-/*MENU BURGER */
 .menu-bouton {
   position: fixed;
   top: 23px;
@@ -85,7 +81,7 @@ em { font-style: normal; }
   z-index: 100;
   width: 73px;
   height: 31px;
-  padding-left: 12px;           
+  padding-left: 12px;
   background: var(--orange);
   clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
   display: grid;
@@ -101,7 +97,7 @@ em { font-style: normal; }
   max-width: var(--largeur-max);
   margin: 0 auto;
   overflow: hidden;
-  visibility: hidden;           
+  visibility: hidden;
   pointer-events: none;
 }
 .menu-fond {
@@ -164,7 +160,6 @@ em { font-style: normal; }
 }
 .menu-pied p { font-size: 12px; color: var(--bleu-3); }
 
-/*IMAGES*/
 .image-plein {
   position: absolute;
   left: 0;
@@ -176,7 +171,6 @@ em { font-style: normal; }
 }
 .image-plein img { width: 100%; height: 100%; object-fit: cover; }
 
-/*COUVERTURE*/
 .section-couverture {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -189,14 +183,13 @@ em { font-style: normal; }
 }
 .section-couverture .bloc-2 { grid-area: 1 / 1 / 2 / 3; z-index: 2; }
 .section-couverture .bloc-3 { grid-area: 1 / 3 / 2 / 5; text-align: right; z-index: 2; }
-.section-couverture .bloc-4 { grid-area: 2 / 1 / 3 / 5; font-size: 64px; line-height: 1.12; z-index: 2; overflow-wrap: anywhere; }   
-.section-couverture .bloc-5 { aspect-ratio: 393 / 496; }         
+.section-couverture .bloc-4 { grid-area: 2 / 1 / 3 / 5; font-size: 64px; line-height: 1.12; z-index: 2; overflow-wrap: anywhere; }
+.section-couverture .bloc-5 { aspect-ratio: 393 / 496; }
 .section-couverture .bloc-6 {
   position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
   z-index: 2; font-size: 14px; padding: 8px 12px; background: rgba(0, 32, 117, .8);
 }
 
-/* AUTEUR */
 .section-auteur {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -210,10 +203,9 @@ em { font-style: normal; }
 .section-auteur .bloc-2 { grid-area: 2 / 1 / 3 / 5; z-index: 2; }
 .section-auteur .bloc-3 { grid-area: 3 / 2 / 4 / 5; text-align: right; text-transform: uppercase; z-index: 2; margin-top: -12px; }
 .section-auteur .bloc-4 { grid-area: 4 / 1 / 5 / 4; z-index: 2; margin-top: 64px; }
-.section-auteur .bloc-5 { aspect-ratio: 393 / 737; }              
+.section-auteur .bloc-5 { aspect-ratio: 393 / 737; }
 .section-auteur .bloc-6 { grid-area: 6 / 1 / 7 / 4; z-index: 2; justify-self: start; background: var(--bleu-vif); }
 
-/* INTRODUCTION */
 .section-introduction {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -228,8 +220,6 @@ em { font-style: normal; }
 .section-introduction .bloc-4 { grid-area: 3 / 1 / 4 / 5; }
 .section-introduction .bloc-5 { grid-area: 4 / 1 / 5 / 5; }
 
-
-/* ENTRÉE DANS LA FRISE*/
 .section-entree {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -245,12 +235,12 @@ em { font-style: normal; }
 .section-entree .bloc-5 { grid-area: 5 / 1 / 6 / 5; }
 
 .dossier {
-  margin: 0 calc(var(--marge) * -1); 
+  margin: 0 calc(var(--marge) * -1);
   overflow: visible;
 }
 .dossier img {
   mix-blend-mode: screen;
-  width: calc(100% * 544 / 393);    
+  width: calc(100% * 544 / 393);
   max-width: none;
   margin-left: calc(100% * -75 / 393);
   aspect-ratio: 544 / 304;
@@ -260,7 +250,6 @@ em { font-style: normal; }
 .legende li { display: flex; align-items: center; gap: 12px; }
 .icone { width: 32px; height: 32px; display: grid; place-items: center; background: var(--bleu-vif); font-family: var(--pixel); }
 
-/*LA FRISE*/
 .frise { position: relative; }
 
 .carte {
@@ -273,16 +262,16 @@ em { font-style: normal; }
   grid-template-rows: 44px auto auto auto auto auto;
   grid-column-gap: 8px;
   grid-row-gap: 10px;
-  box-shadow: 0 -10px 24px rgba(0, 0, 0, .6);   
+  box-shadow: 0 -10px 24px rgba(0, 0, 0, .6);
 }
-.carte .bloc-1 { grid-area: 1 / 1 / 2 / 5; }   
-.carte .bloc-2 { grid-area: 2 / 1 / 3 / 3; }   
-.carte .bloc-3 { grid-area: 2 / 3 / 3 / 5; }   
-.carte .bloc-4 { grid-area: 3 / 1 / 4 / 5; }   
-.carte .bloc-5 { grid-area: 4 / 1 / 5 / 5; }   
-.carte .bloc-6 { grid-area: 5 / 1 / 6 / 4; }   
-.carte .bloc-7 { grid-area: 5 / 4 / 6 / 5; }   
-.carte .bloc-8 { grid-area: 6 / 1 / 7 / 5; }   
+.carte .bloc-1 { grid-area: 1 / 1 / 2 / 5; }
+.carte .bloc-2 { grid-area: 2 / 1 / 3 / 3; }
+.carte .bloc-3 { grid-area: 2 / 3 / 3 / 5; }
+.carte .bloc-4 { grid-area: 3 / 1 / 4 / 5; }
+.carte .bloc-5 { grid-area: 4 / 1 / 5 / 5; }
+.carte .bloc-6 { grid-area: 5 / 1 / 6 / 4; }
+.carte .bloc-7 { grid-area: 5 / 4 / 6 / 5; }
+.carte .bloc-8 { grid-area: 6 / 1 / 7 / 5; }
 
 .carte-voile {
   position: absolute; inset: 0;
@@ -323,7 +312,7 @@ em { font-style: normal; }
 .ecran {
   position: relative;
   margin: 0 calc(var(--marge) * -1);
-  aspect-ratio: 393 / 478;          
+  aspect-ratio: 393 / 478;
   background: url("images/moniteur.png") center / 100% 100% no-repeat;
   min-height: 0;
 }
@@ -376,18 +365,17 @@ em { font-style: normal; }
 .souvenirs-auteur { font-size: 12px; color: var(--bleu-texte); }
 .souvenirs .bouton { margin-top: 6px; width: 100%; text-align: left; }
 
-/*FIN*/
 .section-fin {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(4, auto) 1fr;   
+  grid-template-rows: repeat(4, auto) 1fr;
   grid-column-gap: 8px;
   grid-row-gap: 24px;
   padding-top: 40px;
   padding-bottom: 36px;
   background: linear-gradient(var(--bleu-nuit), #4F78CC);
   position: relative;
-  z-index: 10;       
+  z-index: 10;
 }
 .section-fin .bloc-1 { grid-area: 1 / 1 / 2 / 5; font-size: 28px; font-weight: 400; line-height: 1; }
 .section-fin .bloc-2 { grid-area: 2 / 1 / 3 / 5; }
@@ -409,22 +397,14 @@ em { font-style: normal; }
 .partage .petit { width: 100%; }
 .partage button { padding: 8px 12px; border: 1px solid var(--bleu-vif); font-size: 14px; }
 
-/* =========================================================
-   ÉCRANS AJOUTÉS (maquette Figma) : Zoom photo, Souvenirs,
-   Saisie d’un souvenir, états « appuyé » (mobile)
-   Fichier séparé : style.css n’est pas modifié.
-   ========================================================= */
-
 :root {
   --orange-vif: #EF5C34;
   --encre: rgba(6, 11, 38, .94);
 }
 
-/* ---------- Zone sûre (caméra / encoche) ---------- */
 .carte { padding-top: calc(23px + env(safe-area-inset-top, 0px)); }
 .menu-bouton { top: calc(23px + env(safe-area-inset-top, 0px)); }
 
-/* ---------- États « appuyé » (pas de survol sur mobile) ---------- */
 .bouton, .fleche, .zoom, .onglet, .menu-decennies a,
 .pz-fleche, .pz-fermer, .fs-fermer, .fs-filtre, .fs-role, .fs-photo-ajout, .fs-envoyer {
   -webkit-tap-highlight-color: transparent;
@@ -437,11 +417,10 @@ em { font-style: normal; }
 .onglet:active { transform: translateY(2px); }
 .bouton:disabled, .fs-envoyer:disabled { opacity: .4; transform: none; cursor: default; }
 
-/* ---------- Base commune des écrans superposés ---------- */
 .ecran-sup {
   position: fixed;
   inset: 0;
-  z-index: 110;                 /* au-dessus du bouton menu */
+  z-index: 110;
   max-width: var(--largeur-max);
   margin: 0 auto;
   overflow: hidden;
@@ -451,9 +430,6 @@ em { font-style: normal; }
 .ecran-sup.ouvert { visibility: visible; pointer-events: auto; }
 .ecran-sup-voile { position: absolute; inset: 0; background: var(--encre); opacity: 0; }
 
-/* =========================================================
-   1. ZOOM : photo originale
-   ========================================================= */
 .pz-contenu {
   position: absolute; inset: 0;
   display: grid;
@@ -495,9 +471,6 @@ em { font-style: normal; }
 .pz-description { font-family: var(--mono); font-size: 14px; line-height: 1.5; min-height: 63px; }
 .pz-contenu .bouton { width: 100%; text-align: left; }
 
-/* =========================================================
-   2 & 3. FEUILLES (souvenirs + saisie) qui montent du bas
-   ========================================================= */
 .fs-panneau {
   position: absolute;
   left: 0; right: 0; bottom: 0;
@@ -559,7 +532,6 @@ em { font-style: normal; }
 }
 .fs-barre .bouton { width: 100%; text-align: left; }
 
-/* ---------- Saisie d’un souvenir ---------- */
 .fs-saisie { padding: 0 var(--marge) calc(20px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; }
 .fs-label { font-family: var(--mono); font-size: 12px; color: var(--bleu-3); margin-bottom: 6px; }
 .fs-roles { display: flex; gap: 4px; margin-bottom: 14px; }
@@ -612,7 +584,6 @@ em { font-style: normal; }
   font-family: var(--pixel); font-size: 16px;
 }
 
-/* ---------- Message de confirmation ---------- */
 .toast {
   position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   z-index: 120;
@@ -627,10 +598,6 @@ em { font-style: normal; }
   .bouton, .fleche, .zoom, .onglet { transition: none; }
 }
 
-/* =========================================================
-   MACHINES PAR DÉCENNIE (comme dans la maquette)
-   60-70 garde moniteur.png ; les autres décennies ont leur machine.
-   ========================================================= */
 #dec-80 { --machine: url("images/machine-80.jpg"); }
 #dec-90 { --machine: url("images/machine-90.jpg"); }
 #dec-2000 { --machine: url("images/machine-2000.jpg"); }
@@ -640,7 +607,7 @@ em { font-style: normal; }
   content: ""; position: absolute; top: 0; height: 100%;
   background: var(--machine) center / 100% 100% no-repeat;
   pointer-events: none; z-index: 1;
-  mix-blend-mode: screen;   /* fond noir de l’image = transparent, l’écran laisse voir l’interface */
+  mix-blend-mode: screen;
 }
 #dec-80 .piste, #dec-90 .piste, #dec-2000 .piste, #dec-2010 .piste { z-index: 0; }
 #dec-80 .fleche, #dec-80 .zoom, #dec-90 .fleche, #dec-90 .zoom, #dec-2000 .fleche, #dec-2000 .zoom, #dec-2010 .fleche, #dec-2010 .zoom { z-index: 2; }
@@ -666,12 +633,6 @@ em { font-style: normal; }
 #dec-2010 .fleche { top: 36.1%; }
 #dec-2010 .zoom { left: 77.608%; top: 48.842%; }
 
-/* =========================================================
-   CARTES : mêmes hauteurs que la maquette Figma (écran 393 × 852)
-   - plus d’espace étiré entre les lignes
-   - la machine remonte (elle chevauche le haut comme dans Figma)
-   - la pagination remonte sous l’écran de la machine
-   ========================================================= */
 .carte { align-content: start; }
 .carte .points, .carte .nom, .carte .compteur, .carte .souvenirs { position: relative; z-index: 3; }
 .carte .periode, .carte .nombre { position: relative; z-index: 3; }
@@ -679,17 +640,13 @@ em { font-style: normal; }
 #dec-90   .ecran { margin-top: var(--m-ecran-90, -28px); }
 #dec-2000 .ecran { margin-top: var(--m-ecran-2000, -60px); }
 #dec-2010 .ecran { margin-top: var(--m-ecran-2010, -44px); }
-/* la pagination remonte : marge basse négative sur l’écran (même y que dans Figma) */
+
 #dec-6070 .ecran { margin-bottom: -14px; }
 #dec-80   .ecran { margin-bottom: -1px; }
 #dec-90   .ecran { margin-bottom: -28px; }
 #dec-2000 .ecran { margin-bottom: -77px; }
 #dec-2010 .ecran { margin-bottom: -27px; }
 
-/* =========================================================
-   COUVERTURE : vidéo glitch sur le bandeau des yeux
-   (position de « Video2 » dans la maquette, par rapport à l’image 393 × 496)
-   ========================================================= */
 .couverture-video {
   position: absolute;
   left: 15.01%; top: 25.4%;
@@ -698,9 +655,6 @@ em { font-style: normal; }
   pointer-events: none;
 }
 
-/* =========================================================
-   BLOC SOUVENIRS DES CARTES : cadre pixel + avatar + trombone
-   ========================================================= */
 .carte .souvenirs {
   border: 0;
   background: url("images/Cadre souvenirs (pixel).png") center / 100% 100% no-repeat;
@@ -711,7 +665,7 @@ em { font-style: normal; }
 }
 .carte .souvenirs > * { grid-column: 1 / -1; }
 .carte .souvenirs-citation, .carte .souvenirs-auteur { grid-column: 2; }
-/* avatar pixel (comme dans la maquette) */
+
 .carte .souvenirs::before {
   content: "";
   grid-column: 1; grid-row: 2 / span 2;
@@ -722,10 +676,10 @@ em { font-style: normal; }
     linear-gradient(var(--blanc), var(--blanc)) 8px 19px / 16px 4px no-repeat,
     var(--bleu-vif);
 }
-/* pas encore de souvenir : l’avatar reste affiché, seule la ligne auteur vide est masquée */
+
 .carte .souvenirs-auteur:empty { display: none; }
 .carte .souvenirs:has(.souvenirs-auteur:empty)::before { grid-row: 2; }
-/* bouton avec l’icône trombone pixel */
+
 .carte .souvenirs .bouton {
   display: flex; justify-content: space-between; align-items: center;
 }
@@ -735,29 +689,24 @@ em { font-style: normal; }
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' shape-rendering='crispEdges' fill='%23f9f9f9'%3E%3Cpath d='M14 2h4v2h-4zM18 4h2v2h-2zM12 4h2v2h-2zM20 6h2v4h-2zM10 6h2v2h-2zM18 10h2v2h-2zM8 8h2v2h-2zM16 12h2v2h-2zM6 10h2v2h-2zM14 14h2v2h-2zM4 12h2v2h-2zM12 16h2v2h-2zM2 14h2v4h-2zM10 18h2v2h-2zM4 18h2v2h-2zM6 20h4v2h-6v-2zM14 6h2v2h-2zM12 8h2v2h-2zM10 10h2v2h-2zM8 12h2v2h-2zM16 8h2v2h-2zM14 10h2v2h-2zM12 12h2v2h-2zM10 14h2v2h-2z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* =========================================================
-   MOTIFS PIXEL (comme dans la maquette)
-   Pixel_5 : bas de la couverture · Pixel_2 : bas de l’écran auteur
-   Pixel_3 : pictogramme de l’introduction
-   ========================================================= */
 .section-couverture::after,
 .section-auteur::after {
   content: "";
   position: absolute;
   left: 0; right: 0;
-  z-index: 1;                 /* au-dessus de l’image, sous les textes et boutons */
+  z-index: 1;
   background: center / 100% 100% no-repeat;
   pointer-events: none;
 }
 .section-couverture::after {
   background-image: url("images/Pixel_5.png");
   aspect-ratio: 393 / 91;
-  bottom: 12.44%;             /* y = 655 sur 852 dans Figma */
+  bottom: 12.44%;
 }
 .section-auteur::after {
   background-image: url("images/Pixel_2.png");
   aspect-ratio: 393 / 189;
-  bottom: 12.2%;              /* y = 559 sur 852 dans Figma */
+  bottom: 12.2%;
 }
 .section-auteur .bloc-6 { position: relative; z-index: 2; }
 .section-introduction .pictogramme {
@@ -765,10 +714,6 @@ em { font-style: normal; }
   background: url("images/Pixel_3.png") left top / contain no-repeat;
 }
 
-
-/* =========================================================
-   TYPO DES CARTES — valeurs exactes de la maquette Figma (interligne 140 %)
-   ========================================================= */
 .carte .periode { font-family: var(--mono); font-size: 14px; line-height: 1.4; }
 .carte .nombre, .carte .compteur { font-family: var(--mono); font-size: 14px; line-height: 1.4; color: var(--bleu-3); }
 .carte .nom { font-family: var(--pixel); font-size: 24px; line-height: 1.4; overflow-wrap: normal; }
@@ -778,24 +723,15 @@ em { font-style: normal; }
 .carte .souvenirs-auteur { font-family: var(--mono); font-size: 12px; line-height: 1.4; color: var(--bleu-3); }
 .carte .souvenirs .bouton { font-family: var(--pixel); font-size: 16px; line-height: 1.4; }
 
-/* =========================================================
-   ONGLETS À LA HAUTEUR DU BOUTON MENU (31px), alignés avec lui
-   ========================================================= */
 .carte { grid-template-rows: 31px auto auto auto auto auto; }
 .onglets { height: 31px; }
 .onglet { height: 31px; padding-top: 0; line-height: 31px; border-radius: 6px 6px 0 0; }
 
-/* Auteur : 3 lignes comme dans la maquette (Geist Pixel 16, interligne 120 %, approche −2,3 %) */
 .section-auteur .bloc-4 { font-size: 16px; line-height: 1.2; letter-spacing: -0.023em; white-space: nowrap; }
 
-/* =========================================================
-   ENTRÉE : plongeon dans les dossiers au scroll
-   ========================================================= */
-.section-entree { overflow: hidden; z-index: 10; }  /* au-dessus de la 1re carte pendant le plongeon */
+.section-entree { overflow: hidden; z-index: 10; }
 .section-entree .dossier img { will-change: transform; }
 
-/* ENTRÉE : composition de la maquette (écran 393 × 852)
-   texte x 24 / y 43 / largeur 274 — dossiers y 294 */
 .section-entree { padding-top: calc(43px + env(safe-area-inset-top, 0px)); }
 .section-entree > p {
   grid-column: 1 / 5;
@@ -808,51 +744,37 @@ em { font-style: normal; }
   position: absolute; left: 0; right: 0;
   top: calc(294px + env(safe-area-inset-top, 0px));
   margin: 0;
-  grid-area: auto;   /* sinon la position se calcule depuis la cellule de grille */
+  grid-area: auto;
 }
 
-
-/* =========================================================
-   ÉTATS DES BOUTONS — UI kit Figma « 5_Boutons »
-   Défaut / Appuyé (tous les boutons restent actifs)
-   ========================================================= */
 :root { --orange-appuye: #FF5121; --nuit-85: rgba(0, 32, 117, .85); }
 .bouton, .fs-envoyer, .pz-fermer, .fs-fermer, .menu-bouton,
 .fleche, .pz-fleche, .zoom { transition: background-color .12s, transform .12s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-/* Principal, Envoyer, Fermer : orange → orange vif */
+
 .bouton:active, .fs-envoyer:active, .pz-fermer:active, .fs-fermer:active { background: var(--orange-appuye); }
 .menu-bouton:active { background: var(--orange-appuye); }
-/* Flèches : bleu nuit 85 % → bleu vif */
+
 .fleche, .pz-fleche { background: var(--nuit-85); }
 .fleche:active, .pz-fleche:active { background: var(--bleu-vif); }
-/* plus de bouton désactivé */
+
 .bouton:disabled, .fs-envoyer:disabled { opacity: 1; cursor: pointer; }
 
-/* Agrandir : bouton SVG pixel de la maquette — bleu vif → bleu nuit 85 % quand appuyé */
 .zoom, .zoom:active { background: none; border-radius: 0; padding: 0; width: 40px; height: 40px; }
 .zoom svg { display: block; width: 40px; height: 40px; shape-rendering: crispEdges; }
 .zoom .zoom-fond { fill: var(--bleu-vif); transition: fill .12s; }
 .zoom:active .zoom-fond { fill: var(--nuit-85); }
 
-/* =========================================================
-   COUVERTURE → AUTEUR : la tête recule jusqu’au corps entier
-   ========================================================= */
 .section-couverture { background: var(--bleu-nuit); z-index: 11; }
-/* la couverture utilise la silhouette en pied, zoomée sur le visage
-   (même cadre que l’écran auteur : 393 × 737, en bas de l’écran) */
+
 .section-couverture .bloc-5 {
   aspect-ratio: 393 / 737;
-  transform-origin: 49.24% 5.70%;                       /* haut de la tête */
-  transform: translate(-0.51%, 19.4%) scale(2.7);       /* visage jusqu’aux épaules */
+  transform-origin: 49.24% 5.70%;
+  transform: translate(-0.51%, 19.4%) scale(2.7);
   will-change: transform;
 }
-/* bandeau vidéo sur les yeux, recalé sur la silhouette */
+
 .section-couverture .couverture-video { left: 39.63%; top: 9.99%; width: 19.94%; height: 5.18%; }
 
-/* =========================================================
-   AUTEUR → INTRODUCTION : la silhouette tourne sur elle-même (8 vues),
-   puis reste derrière le texte de l’introduction, atténuée (opacité 15 %, maquette)
-   ========================================================= */
 .section-auteur { background: var(--bleu-nuit); z-index: 10; }
 .section-auteur::after { transition: opacity .3s; }
 .section-auteur.sans-deco::after { opacity: 0; }
@@ -866,15 +788,10 @@ em { font-style: normal; }
 }
 .intro-figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* décalage pendant les transitions : seul le contenu bouge (la section garde sa place
-   pour que les calculs de défilement restent justes) */
 .section-auteur > *, .section-auteur::after,
 .section-introduction > * { translate: 0 var(--decal, 0px); }
 
-/* =========================================================
-   INTRODUCTION → DOSSIERS : glisser-déposer
-   ========================================================= */
-.section-introduction.au-dessus { z-index: 12; }          /* pendant la transition, au-dessus des dossiers */
+.section-introduction.au-dessus { z-index: 12; }
 .curseur-pixel {
   position: fixed; left: 0; top: 0; z-index: 200;
   width: 26px; height: 36px; pointer-events: none;
@@ -884,20 +801,17 @@ em { font-style: normal; }
 .dossier.avale { animation: avale .35s cubic-bezier(.3, 1.8, .5, 1); }
 @keyframes avale { from { scale: 1.07; } to { scale: 1; } }
 
-/* =========================================================
-   CORRECTIONS (couverture plus haute, écran dossiers, scène intro)
-   ========================================================= */
 .section-couverture { padding-top: 74px; }
-/* l’écran des dossiers et l’intro couvrent tout l’écran (on ne voit pas la carte suivante) */
+
 .section-entree, .section-introduction { min-height: max(100lvh, calc(min(100vw, 430px) * 852 / 393)); }
-/* phrase « Bref… » plus grande, juste au-dessus des dossiers */
+
 .section-entree > p, .bref-clone {
   position: absolute; grid-area: auto; left: var(--marge); right: var(--marge); max-width: none;
   bottom: calc(100% - 274px - env(safe-area-inset-top, 0px));
   font-family: var(--pixel); font-size: 22px; line-height: 1.2; letter-spacing: -0.023em;
   z-index: 2;
 }
-/* scène intro : fond opaque, copies de l’écran suivant */
+
 .section-introduction { background: var(--bleu-nuit); }
 .section-introduction > .intro-degrade {
   position: absolute; inset: 0; z-index: 0; opacity: 0; pointer-events: none;
@@ -909,7 +823,6 @@ em { font-style: normal; }
 }
 .section-introduction > .bref-clone { opacity: 0; visibility: hidden; }
 
-/* FIN : écran complet (on ne voit plus le bas de la dernière carte au-dessus) */
 .section-fin {
   min-height: 100lvh;
   padding-top: calc(80px + env(safe-area-inset-top, 0px));
@@ -917,10 +830,7 @@ em { font-style: normal; }
 }
 .section-fin > :last-child { align-self: end; }
 
-/* cartes 2000 et 2010 : la machine et tout ce qui suit remontent vers la période
-   (même écart ≈ 14 px que sur les cartes 60-70, 80 et 90) */
 #dec-2000 .ecran { margin-top: -96px; }
 #dec-2010 .ecran { margin-top: -80px; }
 
-/* introduction : texte plus haut (centré dans la partie visible de l’écran) */
 .section-introduction { align-content: start; padding-top: calc(110px + env(safe-area-inset-top, 0px)); }

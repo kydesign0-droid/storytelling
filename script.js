@@ -1,7 +1,5 @@
 gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
 
-
-/* MENU BURGER*/
 const boutonMenu = document.getElementById("menuBouton");
 const menu = document.getElementById("menu");
 const liensMenu = menu.querySelectorAll("a");
@@ -16,7 +14,7 @@ function ouvrirMenu() {
   tlMenu
     .set(menu, { visibility: "visible", pointerEvents: "auto" })
     .fromTo(".menu-fond", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0)
-    // les panneaux glissent depuis la droite, en cascade
+
     .fromTo(
       ".menu-panneau",
       { x: "101%", y: 0, rotation: 0 },
@@ -63,7 +61,7 @@ function basculerMenu() {
   tlMenu.clear();
   if (menuOuvert) ouvrirMenu();
   else fermerMenu();
-  tlMenu.restart(); 
+  tlMenu.restart();
 }
 
 liensMenu.forEach((l) => l.setAttribute("tabindex", "-1"));
@@ -86,9 +84,6 @@ menu.querySelectorAll("a[href^='#']").forEach((lien) => {
   });
 });
 
-
-/* TEXT SCRAMBLE*/
-// "1963 · Sketchpad" → "Sketchpad, 1963" (comme dans la maquette)
 function nomEtAnnee(dataNom) {
   const [annee, ...reste] = dataNom.split("·");
   return reste.length ? `${reste.join("·").trim()}, ${annee.trim()}` : dataNom;
@@ -120,8 +115,6 @@ document.querySelectorAll(".section-auteur h2").forEach((el) => {
   });
 });
 
-
-/* APPARITION DES CARDES*/
 gsap.utils.toArray(".anim").forEach((el) => {
   gsap.from(el, {
     y: 30,
@@ -135,7 +128,7 @@ gsap.utils.toArray(".anim").forEach((el) => {
 const LETTRE = /[\p{L}\p{N}]/u;
 
 function scrambleBloc(el) {
-  // tous les morceaux de texte du bloc, avec leur contenu d’origine
+
   const morceaux = [];
   const parcours = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   while (parcours.nextNode()) {
@@ -164,7 +157,7 @@ function scrambleBloc(el) {
         noeud.data = Array.from(texte, (c) => {
           if (!LETTRE.test(c)) return c;
           const m = melange[k++] || c;
-          // même casse que l’original : les lignes gardent à peu près leur largeur
+
           return c === c.toLowerCase() ? m.toLowerCase() : m.toUpperCase();
         }).join("");
       });
@@ -181,10 +174,10 @@ document.querySelectorAll(`
   .section-entree blockquote, .section-entree p, .section-entree li,
   .section-fin h2, .section-fin p, .section-fin .article, .section-fin button, .section-fin .bouton
 `).forEach((el) => {
-  const bloc = el.closest(".anim");   
+  const bloc = el.closest(".anim");
   ScrollTrigger.create({
     trigger: bloc || el,
-    start: bloc ? "top 85%" : "top bottom-=40",   
+    start: bloc ? "top 85%" : "top bottom-=40",
     once: true,
     onEnter: () => scrambleBloc(el),
   });
@@ -197,15 +190,14 @@ const declencheurs = [];
 cartes.forEach((carte, i) => {
   carte.style.zIndex = i + 1;
   const periode = carte.querySelector(".periode");
-  const textePeriode = periode.textContent;  
+  const textePeriode = periode.textContent;
 
   const st = ScrollTrigger.create({
     trigger: carte,
-    // carte plus haute que l’écran : elle défile jusqu’en bas (bouton visible)
-    // avant de s’arrêter et d’être recouverte par la suivante
+
     start: () => (carte.offsetHeight > window.innerHeight ? "bottom bottom" : "top top"),
     invalidateOnRefresh: true,
-    pin: i < cartes.length - 1,  
+    pin: i < cartes.length - 1,
     pinSpacing: false,
     onEnter: () => scramble(periode, textePeriode, 0.8),
   });
@@ -238,7 +230,6 @@ cartes.forEach((carte, i) => {
     nav.appendChild(b);
   });
 
-  /*carrousel horizontal*/
   const piste = carte.querySelector(".piste");
   const figures = piste.querySelectorAll("figure");
   const points = carte.querySelector(".points");
@@ -269,8 +260,6 @@ cartes.forEach((carte, i) => {
     piste.scrollBy({ left: piste.clientWidth, behavior: "smooth" }));
 });
 
-
-/* NAVIGATION */
 function allerA(selecteur) {
   const cible = document.querySelector(selecteur);
   if (!cible) return;
@@ -286,18 +275,10 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
   });
 });
 
-/* =========================================================
-   ÉCRANS AJOUTÉS (maquette Figma)
-   1. Zoom : photo originale (bouton ⤢ de chaque carte)
-   2. Liste des souvenirs (« Tout lire → », menu « Tous les souvenirs »)
-   3. Saisie d’un souvenir (« + Ajouter mon souvenir »)
-   Fichier séparé, chargé après script.js : script.js n’est pas modifié.
-   ========================================================= */
 (() => {
   const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const D = (s) => (reduit ? 0 : s);   // durée d’animation (0 si mouvement réduit)
+  const D = (s) => (reduit ? 0 : s);
 
-  /* ---------- Descriptions des interfaces (mêmes textes que dans Figma) ---------- */
   const DESCRIPTIONS = {
     "Sketchpad": "Ivan Sutherland, MIT : le premier logiciel de dessin interactif, au crayon optique sur l’écran.",
     "Teletext": "BBC : des pages d’infos textuelles diffusées avec le signal TV, consultées à la télécommande.",
@@ -345,7 +326,6 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
     "Apple Watch": "Apple : une montre connectée pilotée par la couronne digitale.",
   };
 
-  /* Souvenirs d’exemple (comme dans la maquette) */
   const SOUVENIRS_EXEMPLE = [
     { qui: "Léa M.", role: "Étudiante en design", date: "il y a 2 j", avatar: "", texte: "« J’ai découvert Sketchpad en cours : un crayon optique dès 1963 ! »" },
     { qui: "Bernard K.", role: "Ingénieur retraité", date: "il y a 1 sem.", avatar: "orange", texte: "« Mon père a vu une démo de Sketchpad au MIT. Voici une photo de l’époque. »", photo: "images/couleur/1963-sketchpad.png" },
@@ -354,26 +334,24 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
 
   const CROIX = '<svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="4" height="4"/><rect x="6" y="6" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/><rect x="14" y="14" width="4" height="4"/><rect x="18" y="18" width="4" height="4"/><rect x="18" y="2" width="4" height="4"/><rect x="14" y="6" width="4" height="4"/><rect x="6" y="14" width="4" height="4"/><rect x="2" y="18" width="4" height="4"/></svg>';
 
-  /* ---------- Outils ---------- */
-  const decouper = (dataNom) => {              // "1963 · Sketchpad" → { annee, nom }
+  const decouper = (dataNom) => {
     const [annee, ...reste] = dataNom.split("·");
     return { annee: annee.trim(), nom: reste.join("·").trim() };
   };
   const titreDe = (dataNom) => { const { annee, nom } = decouper(dataNom); return `${nom}, ${annee}`; };
   const pad = (n) => String(n).padStart(2, "0");
 
-  let ouverts = 0;                              // bloque le défilement de la page sous les écrans
+  let ouverts = 0;
   function verrouiller(oui) {
     ouverts = Math.max(0, ouverts + (oui ? 1 : -1));
     document.documentElement.style.overflow = ouverts ? "hidden" : "";
   }
-  function brouiller(el, texte, duree = 0.6) {  // même effet que script.js
+  function brouiller(el, texte, duree = 0.6) {
     if (reduit || !window.ScrambleTextPlugin) { el.textContent = texte; return; }
     gsap.to(el, { duration: duree, ease: "power2.inOut", overwrite: "auto",
       scrambleText: { text: texte, chars: "upperAndLowerCase", revealDelay: 0.1, tweenLength: true } });
   }
 
-  /* ---------- Création des écrans dans la page ---------- */
   document.body.insertAdjacentHTML("beforeend", `
     <div class="ecran-sup photo-zoom" id="photoZoom" role="dialog" aria-modal="true" aria-label="Photo originale" aria-hidden="true">
       <div class="ecran-sup-voile"></div>
@@ -441,9 +419,6 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
     <div class="toast" role="status" aria-live="polite"></div>
   `);
 
-  /* =========================================================
-     Contexte : la carte / l’interface d’où l’on vient
-     ========================================================= */
   let contexte = { carte: null, index: 0 };
   function contexteDe(el) {
     const carte = el.closest(".carte") || contexte.carte || document.querySelector(".carte");
@@ -453,9 +428,6 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
   }
   const figuresDe = (carte) => [...carte.querySelectorAll(".piste figure")];
 
-  /* =========================================================
-     1. ZOOM : photo originale
-     ========================================================= */
   const pz = document.getElementById("photoZoom");
   const pzVoile = pz.querySelector(".ecran-sup-voile");
   const pzContenu = pz.querySelector(".pz-contenu");
@@ -480,7 +452,7 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
       pzDescription.textContent = DESCRIPTIONS[nom] || "";
       return;
     }
-    // la photo sort d’un côté et la suivante entre de l’autre
+
     gsap.timeline()
       .to([pzImg, pzDescription], { x: -40 * sens, autoAlpha: 0, duration: D(0.18), ease: "power2.in" })
       .add(() => { pzImg.src = src; pzImg.alt = titreDe(fig.dataset.nom); pzDescription.textContent = DESCRIPTIONS[nom] || ""; })
@@ -493,7 +465,6 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
     remplirZoom(c.index);
     pz.classList.add("ouvert"); pz.setAttribute("aria-hidden", "false"); verrouiller(true);
 
-    // la photo s’agrandit depuis le bouton ⤢
     const r = bouton.getBoundingClientRect(), p = pzPhoto.getBoundingClientRect();
     gsap.timeline()
       .fromTo(pzVoile, { opacity: 0 }, { opacity: 1, duration: D(0.3), ease: "power2.out" }, 0)
@@ -507,7 +478,7 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
 
   function fermerZoom() {
     if (!pz.classList.contains("ouvert")) return;
-    // la carte reste synchronisée avec la dernière photo regardée
+
     const piste = pzCarte.querySelector(".piste");
     piste.scrollTo({ left: pzIndex * piste.clientWidth, behavior: "auto" });
     const r = pzBouton.getBoundingClientRect(), p = pzPhoto.getBoundingClientRect();
@@ -523,7 +494,6 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
   pz.querySelector(".pz-suiv").addEventListener("click", () => remplirZoom(pzIndex + 1, 1));
   pz.querySelector(".pz-ajouter").addEventListener("click", () => ouvrirSaisie(pzCarte, pzIndex));
 
-  // glisser la photo à gauche / à droite
   let departX = null;
   pzPhoto.addEventListener("pointerdown", (e) => { departX = e.clientX; });
   pzPhoto.addEventListener("pointerup", (e) => {
@@ -533,9 +503,6 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
   });
   pzPhoto.addEventListener("pointercancel", () => { departX = null; });
 
-  /* =========================================================
-     2 & 3. Feuilles qui montent du bas
-     ========================================================= */
   function ouvrirFeuille(f) {
     f.classList.add("ouvert"); f.setAttribute("aria-hidden", "false"); verrouiller(true);
     gsap.timeline()
@@ -556,10 +523,9 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
     f.querySelector(".ecran-sup-voile").addEventListener("click", () => fermerFeuille(f));
   });
 
-  /* ---------- 2. Liste des souvenirs ---------- */
   const fsSouv = document.getElementById("feuilleSouvenirs");
   const fsListe = fsSouv.querySelector(".fs-liste");
-  const ajoutes = [];                            // souvenirs ajoutés pendant la visite
+  const ajoutes = [];
   let filtre = "tous";
 
   function carteSouvenir(s) {
@@ -572,7 +538,7 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
   }
   function remplirSouvenirs() {
     let liste = [...ajoutes];
-    // le souvenir affiché sur la carte d’origine passe en premier
+
     if (contexte.carte) {
       const cit = contexte.carte.querySelector(".souvenirs-citation")?.textContent.trim();
       const aut = contexte.carte.querySelector(".souvenirs-auteur")?.textContent.trim();
@@ -581,7 +547,7 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
         liste.push({ qui: qui.trim(), role: (role.join(",").trim() || "Visiteur"), date: "récemment", texte: cit });
       }
     }
-    // les souvenirs d’exemple de la maquette parlent de Sketchpad : seulement pour les années 60-70
+
     if (!contexte.carte || contexte.carte.id === "dec-6070")
       liste = liste.concat(SOUVENIRS_EXEMPLE.filter((s) => !liste.some((l) => l.texte === s.texte)));
     if (filtre === "photo") liste = liste.filter((s) => s.photo);
@@ -610,7 +576,6 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
     e.preventDefault(); ouvrirSouvenirs(a);
   }));
 
-  /* ---------- 3. Saisie d’un souvenir ---------- */
   const fsSaisie = document.getElementById("feuilleSaisie");
   const form = fsSaisie.querySelector("form");
   const champ = fsSaisie.querySelector(".fs-champ");
@@ -627,18 +592,16 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
     const c = contexte.carte || document.querySelector(".carte");
     const fig = figuresDe(c)[contexte.index] || figuresDe(c)[0];
     fsSaisie.querySelector(".fs-sous-titre").textContent = `Sur ${titreDe(fig.dataset.nom)}`;
-    // si le zoom est ouvert, on le ferme d’abord
+
     if (pz.classList.contains("ouvert")) { fermerZoom(); setTimeout(() => ouvrirFeuille(fsSaisie), reduit ? 0 : 380); }
     else ouvrirFeuille(fsSaisie);
   }
 
-  // choix du rôle : un seul à la fois, petit rebond
   fsSaisie.querySelectorAll(".fs-role").forEach((b) => b.addEventListener("click", () => {
     fsSaisie.querySelectorAll(".fs-role").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     gsap.fromTo(b, { scale: 0.94 }, { scale: 1, duration: D(0.25), ease: "back.out(3)" });
   }));
 
-  // champ : vide → actif (contour orange) → rempli (compteur)
   const majChamp = () => {
     const n = zone.value.length;
     compteur.textContent = `${n} / 500`;
@@ -647,7 +610,6 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
   zone.addEventListener("blur", () => champ.classList.remove("actif"));
   zone.addEventListener("input", majChamp);
 
-  // photos jointes (aperçu local, 3 max)
   function dessinerPhotos() {
     photos.querySelectorAll(".fs-vignette").forEach((v) => v.remove());
     fichiers.forEach((f, i) => {
@@ -664,10 +626,9 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
     gsap.fromTo(photos.querySelectorAll(".fs-vignette"), { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: D(0.3), ease: "back.out(2)", stagger: 0.05 });
   });
 
-  // envoi : le souvenir s’ajoute à la liste (pendant la visite)
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    // bouton toujours actif : si le texte est vide, on le signale au lieu d’envoyer
+
     if (zone.value.trim().length === 0) {
       champ.classList.add("actif"); zone.focus();
       gsap.fromTo(champ, { x: -6 }, { x: 0, duration: D(0.4), ease: "elastic.out(1, 0.3)" });
@@ -680,12 +641,10 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
     fermerFeuille(fsSaisie, () => afficherToast("Merci ! Votre souvenir a été ajouté."));
   });
 
-  // tous les boutons « + Ajouter mon souvenir » des cartes
   document.querySelectorAll(".carte .souvenirs .bouton").forEach((b) => b.addEventListener("click", () => {
     const c = contexteDe(b); ouvrirSaisie(c.carte, c.index);
   }));
 
-  /* ---------- Message de confirmation ---------- */
   const toast = document.querySelector(".toast");
   function afficherToast(texte) {
     toast.textContent = texte;
@@ -695,19 +654,15 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
   }
   gsap.set(toast, { xPercent: -50, y: 140 });
 
-  /* ---------- Menu « Tous les souvenirs » ---------- */
-  // script.js appelle allerA("#souvenirs") : on ouvre la liste au lieu de défiler
   if (typeof allerA === "function") {
     const allerAOrigine = allerA;
-    // eslint-disable-next-line no-global-assign
+
     allerA = function (selecteur) {
       if (selecteur === "#souvenirs") { setTimeout(() => ouvrirSouvenirs(), reduit ? 0 : 450); return; }
       allerAOrigine(selecteur);
     };
   }
 
-
-  /* ---------- Échap ferme l’écran du dessus ---------- */
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (fsSaisie.classList.contains("ouvert")) fermerFeuille(fsSaisie);
@@ -716,13 +671,6 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
   });
 })();
 
-
-/* =========================================================
-   ENTRÉE : au scroll, on « plonge » dans les dossiers.
-   Pendant le plongeon, la première carte remonte derrière (cachée) ;
-   à la fin, l’écran des dossiers s’efface et la carte 60-70 est déjà là,
-   puis le défilement des cartes continue normalement.
-   ========================================================= */
 (function () {
   const section = document.querySelector(".section-entree");
   const img = section && section.querySelector(".dossier img");
@@ -734,9 +682,9 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
     scrollTrigger: {
       trigger: section,
       start: "top top",
-      end: () => "+=" + section.offsetHeight,   // = le temps que la 1re carte arrive en haut
+      end: () => "+=" + section.offsetHeight,
       pin: true,
-      pinSpacing: false,                          // la frise remonte sous les dossiers
+      pinSpacing: false,
       scrub: 0.6,
       refreshPriority: 1,
       invalidateOnRefresh: true,
@@ -744,21 +692,12 @@ document.querySelectorAll(".section-fin a[href^='#']").forEach((lien) => {
   })
     .fromTo(textes, { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.3, ease: "none", immediateRender: false }, 0)
     .to(img, { scale: 9, transformOrigin: "50% 39%", duration: 0.9, ease: "power2.in" }, 0)
-    // l’écran des dossiers s’efface quand la carte 60-70 est presque en place
+
     .to(section, { autoAlpha: 0, duration: 0.18, ease: "power1.in" }, 0.82);
 })();
 
-
-/* état « appuyé » aussi au doigt sur iPhone (Safari n’applique :active qu’avec un écouteur tactile) */
 document.addEventListener("touchstart", () => {}, { passive: true });
 
-
-/* =========================================================
-   COUVERTURE → AUTEUR : « la caméra recule »
-   La couverture montre la silhouette en pied zoomée sur le visage ;
-   au scroll elle dézoome jusqu’au corps entier, exactement à la place
-   de la silhouette de l’écran auteur, puis la couverture s’efface.
-   ========================================================= */
 (function () {
   const couv = document.querySelector(".section-couverture");
   const auteur = document.querySelector(".section-auteur");
@@ -778,8 +717,8 @@ document.addEventListener("touchstart", () => {}, { passive: true });
       scrub: 0.6,
       refreshPriority: 2,
       invalidateOnRefresh: true,
-      onRefreshInit: () => auteur.style.setProperty("--decal", "0px"),   // mesures sans décalage
-      // l’écran auteur reste immobile en haut, derrière la couverture
+      onRefreshInit: () => auteur.style.setProperty("--decal", "0px"),
+
       onUpdate: (st) => auteur.style.setProperty("--decal", -(1 - st.progress) * couv.offsetHeight + "px"),
       onLeave: () => auteur.style.setProperty("--decal", "0px"),
       onLeaveBack: () => auteur.style.setProperty("--decal", "0px"),
@@ -793,13 +732,6 @@ document.addEventListener("touchstart", () => {}, { passive: true });
     .to(couv, { autoAlpha: 0, duration: 0.15, ease: "none" }, 0.85);
 })();
 
-
-/* =========================================================
-   AUTEUR → INTRODUCTION : rotation image par image au scroll.
-   L’écran auteur reste fixe, ses textes s’effacent, Geoffrey fait un tour
-   complet (8 vues), s’atténue à 15 %, puis l’introduction apparaît
-   avec la même silhouette atténuée derrière son texte (comme la maquette).
-   ========================================================= */
 (function () {
   const auteur = document.querySelector(".section-auteur");
   const intro = document.querySelector(".section-introduction");
@@ -808,29 +740,27 @@ document.addEventListener("touchstart", () => {}, { passive: true });
 
   const VUES = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `images/rotation-${n}.webp`);
 
-  // silhouette atténuée derrière le texte de l’introduction (dernière vue = face)
   const figureIntro = document.createElement("div");
   figureIntro.className = "intro-figure";
   figureIntro.setAttribute("aria-hidden", "true");
   figureIntro.innerHTML = `<img src="${VUES[7]}" alt="">`;
   intro.prepend(figureIntro);
-  function placerFigure() {           // même place que la silhouette de l’écran auteur
+  function placerFigure() {
     figureIntro.style.top = cadre.offsetTop + "px";
   }
   placerFigure();
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  // les 8 vues, empilées dans le cadre de la silhouette
   const rotation = document.createElement("div");
   rotation.className = "rotation";
   rotation.innerHTML = VUES.map((src) => `<img src="${src}" alt="" decoding="async">`).join("");
   cadre.appendChild(rotation);
   const vues = rotation.querySelectorAll("img");
   const photo = cadre.querySelector("img");
-  // fondu entre deux vues voisines → rotation plus douce
+
   const calques = [photo, ...vues];
-  function montrerVue(v) {            // 0 = photo d’origine, 1…8 = vues tournées (valeur décimale)
+  function montrerVue(v) {
     const i = Math.floor(v), f = v - i;
     calques.forEach((c, k) => {
       const o = k === i ? 1 - f : k === i + 1 ? f : 0;
@@ -846,7 +776,7 @@ document.addEventListener("touchstart", () => {}, { passive: true });
   gsap.timeline({
     scrollTrigger: {
       trigger: auteur,
-      // début calculé depuis la couverture (l’écran auteur est décalé pendant l’animation précédente)
+
       start: () => {
         const couv = document.querySelector(".section-couverture");
         const bloc = couv.parentElement.classList.contains("pin-spacer") ? couv.parentElement : couv;
@@ -860,7 +790,7 @@ document.addEventListener("touchstart", () => {}, { passive: true });
       invalidateOnRefresh: true,
       onRefreshInit: () => intro.style.setProperty("--decal", "0px"),
       onRefresh: placerFigure,
-      // l’introduction attend en haut, derrière l’écran auteur
+
       onUpdate: (st) => {
         intro.style.setProperty("--decal", -(1 - st.progress) * auteur.offsetHeight + "px");
         auteur.classList.toggle("sans-deco", st.progress > 0.1);
@@ -870,26 +800,18 @@ document.addEventListener("touchstart", () => {}, { passive: true });
     },
   })
     .fromTo(textes, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -30, duration: 0.15, ease: "none", immediateRender: false }, 0)
-    // tour complet plus rapide (≈ 40 % du défilement), avec une accélération douce
+
     .to(etat, { vue: 8, duration: 0.42, ease: "power1.inOut", onUpdate: () => montrerVue(etat.vue) }, 0.08)
     .to(cadre, { opacity: 0.15, duration: 0.15, ease: "none" }, 0.55)
     .to(auteur, { autoAlpha: 0, duration: 0.12, ease: "none" }, 0.78);
 })();
 
-
-/* =========================================================
-   ANIMATIONS DE TEXTE DE L’AUTEUR ET DE L’INTRODUCTION
-   Ces écrans sont cachés derrière l’écran précédent pendant les transitions :
-   leurs animations d’apparition se jouaient sans qu’on les voie.
-   On les relance au moment exact où chaque écran se dévoile.
-   ========================================================= */
 (function () {
   const couv = document.querySelector(".section-couverture");
   const auteur = document.querySelector(".section-auteur");
   const intro = document.querySelector(".section-introduction");
   if (!couv || !auteur || !intro || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  // on retire les déclencheurs d’origine de ces deux écrans (ils partaient trop tôt)
   ScrollTrigger.getAll().forEach((st) => {
     const t = st.trigger;
     if (!t || !(auteur.contains(t) || intro.contains(t)) || st.pin) return;
@@ -918,8 +840,6 @@ document.addEventListener("touchstart", () => {}, { passive: true });
     auteur.querySelectorAll("h2").forEach((el) => scramble(el, el.textContent, 1.2));
   });
 
-
-  // l’auteur se dévoile vers 85 % de la transition couverture → auteur
   ScrollTrigger.create({
     start: () => debutCouv() + couv.offsetHeight * 0.85,
     end: () => debutCouv() + couv.offsetHeight * 2,
@@ -928,15 +848,6 @@ document.addEventListener("touchstart", () => {}, { passive: true });
   });
 })();
 
-
-/* =========================================================
-   INTRODUCTION → DOSSIERS : « glisser-déposer »
-   1. les paragraphes apparaissent un par un (temps de lecture)
-   2. un curseur pixel arrive, les dossiers montent lentement du bas, en entier
-   3. le curseur dépose chaque bloc dans les dossiers
-   4. le fond et la phrase « Bref… » de l’écran suivant apparaissent → on passe
-      sans coupure à l’écran des dossiers, puis au plongeon
-   ========================================================= */
 (function () {
   const intro = document.querySelector(".section-introduction");
   const entree = document.querySelector(".section-entree");
@@ -948,7 +859,6 @@ document.addEventListener("touchstart", () => {}, { passive: true });
   const figure = intro.querySelector(".intro-figure");
   if (texteEntree) ScrollTrigger.getAll().forEach((st) => { if (st.trigger === texteEntree && !st.pin) st.kill(); });
 
-  // copies de l’écran suivant, posées dans l’intro (même place que dans l’écran des dossiers)
   const degrade = document.createElement("div"); degrade.className = "intro-degrade";
   const dossier = dossierEntree.cloneNode(true); dossier.classList.add("dossier-clone"); dossier.setAttribute("aria-hidden", "true");
   const bref = texteEntree.cloneNode(true); bref.classList.add("bref-clone"); bref.setAttribute("aria-hidden", "true");
@@ -964,9 +874,9 @@ document.addEventListener("touchstart", () => {}, { passive: true });
   </svg>`;
   document.body.appendChild(curseur);
 
-  const EXTRA = 1.6;                    // durée en plus (× hauteur d’écran) : on a le temps de lire
+  const EXTRA = 1.6;
   let H = 1, base = [], cible = { x: 0, y: 0 };
-  function preparer() {                 // l’écran des dossiers arrive pile à la fin de cette scène
+  function preparer() {
     H = intro.offsetHeight;
     intro.style.marginBottom = H * EXTRA + "px";
   }
@@ -975,7 +885,7 @@ document.addEventListener("touchstart", () => {}, { passive: true });
     base = blocs.map((b) => ({ x: gauche + b.offsetLeft + b.offsetWidth / 2, y: b.offsetTop + b.offsetHeight / 2, w: b.offsetWidth }));
     cible = {
       x: gauche + dossier.offsetLeft + imgDossier.offsetLeft + imgDossier.offsetWidth * 0.5,
-      y: dossier.offsetTop + imgDossier.offsetTop + imgDossier.offsetHeight * 0.39,   // onglet du milieu
+      y: dossier.offsetTop + imgDossier.offsetTop + imgDossier.offsetHeight * 0.39,
     };
   }
   preparer();
@@ -988,16 +898,14 @@ document.addEventListener("touchstart", () => {}, { passive: true });
 
   function rendre(p) {
     const N = blocs.length;
-    // 1. apparition douce, paragraphe par paragraphe (0 → 0.3)
-    // 2. lecture (0.3 → 0.42)
-    // 3. curseur + dossiers qui montent (0.42 → 0.62)
+
     const montee = sortie(clamp((p - 0.42) / 0.2));
-    const decalDossier = (1 - montee) * (H - cible.y + 120);   // part de sous le bas de l’écran
-    // discret pendant la lecture (20 %), puis de plus en plus visible au fil des dépôts
+    const decalDossier = (1 - montee) * (H - cible.y + 120);
+
     const opaciteDossier = p <= 0.42 ? 0 : p < 0.6 ? 0.2 * clamp((p - 0.42) / 0.06) : lerp(0.2, 1, clamp((p - 0.6) / 0.3));
     gsap.set(dossier, { y: decalDossier, autoAlpha: opaciteDossier });
     const tx = cible.x, ty = cible.y + decalDossier;
-    // 4. dépôts (0.6 → 0.9)
+
     const debut = 0.6, pas = 0.3 / N;
     let cx = window.innerWidth + 30, cy = H * 0.45, appuye = false, nDeposes = 0;
     if (p > 0.42 && p < 0.6) { const u = ease(clamp((p - 0.42) / 0.18)); cx = lerp(window.innerWidth + 30, window.innerWidth * 0.72, u); cy = lerp(H * 0.6, H * 0.45, u); }
@@ -1010,11 +918,11 @@ document.addEventListener("touchstart", () => {}, { passive: true });
       if (t >= 1) { nDeposes++; gsap.set(b, { x: tx - o.x, y: ty - o.y, scale: 0.08, rotation: 0, autoAlpha: 0 }); return; }
       const px = k === 0 ? window.innerWidth * 0.72 : tx, py = k === 0 ? H * 0.45 : ty;
       const prise = { x: o.x + Math.min(o.w * 0.3, 60), y: o.y };
-      if (t < 0.3) {                                   // le curseur va chercher le bloc
+      if (t < 0.3) {
         const u = ease(t / 0.3);
         cx = lerp(px, prise.x, u); cy = lerp(py, prise.y, u);
         gsap.set(b, { x: 0, y: 0, scale: 1, rotation: 0, autoAlpha: 1 });
-      } else {                                         // il le traîne jusqu’au dossier
+      } else {
         const u = ease(clamp((t - 0.3) / 0.6));
         const bx = lerp(0, tx - o.x, u), by = lerp(0, ty - o.y, u) - Math.sin(u * Math.PI) * 40;
         const s = lerp(1.04, 0.08, u);
@@ -1026,7 +934,6 @@ document.addEventListener("touchstart", () => {}, { passive: true });
     deposes = nDeposes;
     if (p > 0.9) { cx = tx + 30; cy = ty + 10; }
 
-    // 5. l’écran des dossiers se met en place (0.9 → 1)
     if (figure) gsap.set(figure, { opacity: 0.15 * (1 - clamp((p - 0.42) / 0.2)) });
     gsap.set(degrade, { opacity: clamp((p - 0.88) / 0.1) });
     gsap.set(bref, { autoAlpha: clamp((p - 0.9) / 0.08), y: (1 - clamp((p - 0.9) / 0.08)) * 16 });
@@ -1039,7 +946,7 @@ document.addEventListener("touchstart", () => {}, { passive: true });
     start: "top top",
     end: () => "+=" + intro.offsetHeight * (1 + EXTRA),
     pin: true,
-    pinSpacing: false,                  // la marge basse ajoutée fait arriver les dossiers juste à la fin
+    pinSpacing: false,
     refreshPriority: 1,
     invalidateOnRefresh: true,
     onRefreshInit: preparer,
